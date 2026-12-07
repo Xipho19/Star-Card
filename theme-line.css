@@ -1,0 +1,4099 @@
+/* ============================================================
+   球星屋 · LINE DARK THEME
+   黑曜底 + 金 / 紫晶 / 碧绿 / 银
+   保留原粗线条、方角、硬投影结构，只替换配色。
+   加载顺序：theme-a.css 之后。
+   ============================================================ */
+
+:root{
+  --bg:#050b16;
+  --card:#0c1c32;
+  --card-2:#112744;
+  --line:#071120;
+  --edge:rgba(104,146,196,.30);
+  --edge-strong:#3a648e;
+  --shadow:rgba(2,8,18,.55);
+  --shadow-dark:#07111f;
+  --text:#eef4ff;
+  --muted:#94a9c4;
+  --gold:#f2c95d;
+  --gold-2:#b9872d;
+  --gold-3:#ffe5a0;
+  --purple:#b07cff;
+  --purple-2:#6b2bd9;
+  --purple-3:#d6b6ff;
+  --green:#68f0a0;
+  --green-2:#159354;
+  --green-3:#b9ffd4;
+  --silver:#dbe5f5;
+  --silver-2:#8794a8;
+  --silver-3:#f3f7ff;
+  --ink:#eef3ff;
+  --accent:#f2c95d;
+  --good:#68f0a0;
+  --cyan:#f2c95d;
+  --red:#f2c95d;
+  --red2:#b9872d;
+  --room-wall:#05070c;
+  --room-floor:#05070c;
+  --room-ink:#eef3ff;
+  --room-dim:#94a0b5;
+}
+
+html,body{
+  background:#05070c !important;
+  color:var(--ink) !important;
+}
+body{
+  background-image:
+    linear-gradient(rgba(219,229,245,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(219,229,245,.035) 1px,transparent 1px) !important;
+  background-size:26px 26px !important;
+  background-attachment:fixed !important;
+}
+.app{background:transparent !important}
+body ::selection{background:var(--gold);color:#05070c}
+
+/* ---------- 主视图文字 ---------- */
+#view-players,
+#view-forge,
+#view-raid,
+#view-live,
+#view-stages{color:var(--ink) !important}
+#view-players :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,i,label,div),
+#view-forge :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,i,label,div),
+#view-raid :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,i,label,div),
+#view-live :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,i,label,div),
+#view-stages :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,i,label,div){
+  color:inherit !important;
+}
+.section h3,
+.court-head h3,
+.bench-title h3,
+.camp-head h3,
+.forge-panel h3,
+.collect-list-head h3,
+.raid-block-head h3{
+  color:var(--ink) !important;
+}
+.forge-tip,
+.forge-rule-line,
+.fuse-meta,
+.ex-back-title,
+.raid-board-tip,
+.raid-board-empty,
+.raid-quota,
+.live-list .row .sub,
+.bag-save-state{
+  color:var(--muted) !important;
+}
+
+/* ---------- 通用按钮 ---------- */
+.btn{
+  background:var(--card) !important;
+  background-image:none !important;
+  color:var(--ink) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  font-weight:900 !important;
+  text-shadow:none !important;
+}
+.btn.red,
+.btn.gold{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+.btn.ghost{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border-color:var(--edge-strong) !important;
+  box-shadow:none !important;
+}
+.btn.red *,
+.btn.gold *,
+.btn.red,
+.btn.gold{color:#05070c !important}
+.btn.ghost *{color:var(--ink) !important}
+.btn:active{transform:translate(3px,3px) !important;box-shadow:none !important;
+  color:var(--muted) !important;
+  border-color:var(--edge) !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+}
+.btn[disabled] *{color:var(--muted) !important}
+
+/* ---------- 小号选择按钮 / 筛选 ---------- */
+.bench-filters button,
+.mat-bar button,
+.album-filters button,
+.forge-tabs .tab,
+.lineup-tabs button,
+.mat-star-group button,
+.collect-dims button,
+.collect-filters button,
+.collect-grade-filters button,
+.live-tabs button,
+.live-filters button,
+.setquest-filters button,
+#fusePosFilters button,
+.loot-pos-filters button,
+.box-tabs button,
+.draft-chip,
+.mfp-chips button,
+#view-forge .mat-filter-panel .mfp-reset,
+#view-forge .mat-filter-panel .mfp-close{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  font-weight:900 !important;
+}
+.bench-filters button.on,
+.mat-bar button.on,
+.album-filters button.on,
+.forge-tabs .tab.on,
+.lineup-tabs button.on,
+.collect-dims button.on,
+.collect-filters button.on,
+.live-tabs button.on,
+.live-filters button.on,
+.setquest-filters button.on,
+#fusePosFilters button.on,
+.loot-pos-filters button.on,
+.box-tabs button.on,
+.mfp-chips button.on{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+.bench-filters button.on *,
+.mat-bar button.on *,
+.album-filters button.on *,
+.forge-tabs .tab.on *,
+.lineup-tabs button.on *,
+.collect-dims button.on *,
+.collect-filters button.on *,
+.live-tabs button.on *,
+.live-filters button.on *,
+.setquest-filters button.on *,
+.box-tabs button.on *,
+.mfp-chips button.on *{color:#05070c !important}
+.forge-tabs .tab.tab-locked,
+.setquest-filters button.tab-locked{
+  background:#080b11 !important;color:var(--muted) !important;box-shadow:none !important;
+}
+/* 评级筛选：S 紫晶 / A 金 / B 碧绿 / C 银 */
+.collect-grade-filters button[data-ag="S"].on{background:var(--purple) !important;color:#05070c !important}
+.collect-grade-filters button[data-ag="A"].on{background:var(--gold) !important;color:#05070c !important}
+.collect-grade-filters button[data-ag="B"].on{background:var(--green) !important;color:#05070c !important}
+.collect-grade-filters button[data-ag="C"].on{background:var(--silver) !important;color:#05070c !important}
+.collect-grade-filters button[data-ag="S"]{border-top:3px solid var(--purple) !important}
+.collect-grade-filters button[data-ag="A"]{border-top:3px solid var(--gold) !important}
+.collect-grade-filters button[data-ag="B"]{border-top:3px solid var(--green) !important}
+.collect-grade-filters button[data-ag="C"]{border-top:3px solid var(--silver) !important}
+
+/* ---------- 底部导航 ---------- */
+.nav{
+  background:#070a10 !important;
+  border-top:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+}
+.nav button{color:rgba(219,229,245,.84) !important;font-weight:900 !important}
+.nav button img{filter:brightness(0) invert(1) !important;opacity:.78}
+.nav button.on{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  box-shadow:none !important;
+}
+.nav button.on *{color:#05070c !important}
+.nav button.on img{filter:brightness(0) !important;opacity:1}
+.nav button small{color:inherit !important}
+
+/* ---------- 背包按钮 ---------- */
+.bag-bell,
+.notice-bell{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.bag-bell .bell-lab,
+.notice-bell .bell-lab{color:var(--ink) !important}
+.bag-bell .bag-ico,
+.notice-bell .bell-face{background:var(--gold) !important}
+#bagBtn.bag-collapsed{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+#bagBtn.bag-collapsed .bell-lab,
+#bagBtn.bag-collapsed::after{color:#05070c !important}
+.server-marquee{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+}
+.server-marquee *{color:#05070c !important}
+
+/* ---------- 面板 / 卡片容器 ---------- */
+.panel,
+.home-wall-board,
+.sortie-card,
+.raid-block,
+.forge-sticky,
+.collect-summary,
+.collect-dims,
+.collect-bars,
+.collect-chip-row,
+.collect-toolbar,
+.collect-list-head,
+.setquest-panel,
+.setquest-filters,
+.setquest-page,
+.setquest-card,
+.stage,
+.sheet,
+.detail-sheet,
+.notice-sheet,
+.bag-sheet,
+.clutch-sheet,
+.reward-box,
+.box-score,
+.bag-cell,
+.checkin-sheet,
+.check-day,
+.rate,
+.mat-slot,
+.out-slot,
+.atlas-sheet,
+.draft-shell,
+.vip-pick-hero,
+.claim-wrap,
+.scout-hero,
+.fuse-claim-sheet,
+.fuse-protect-sheet,
+.forge-rule-box,
+#view-forge .mat-filter-panel{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.panel,
+.home-wall-board,
+.raid-block,
+.sortie-card,
+.sheet,
+.box-score,
+.reward-box{
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .pentagon{background:transparent !important;border:0 !important}
+.pentagon{background:transparent !important}
+#view-players .home-shelf{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#view-players .home-shelf .bench-title h3{color:var(--ink) !important}
+.court-row{color:var(--ink) !important}
+
+/* 任务移出提升页后：五个入口一排 */
+.forge-tabs{grid-template-columns:repeat(5,1fr) !important}
+
+/* ---------- 首页：每日任务入口 ---------- */
+.home-task{
+  margin:0 0 12px;
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+}
+.home-task-head{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:10px 12px;border:0;background:transparent;
+  color:var(--ink) !important;text-align:left;cursor:pointer;
+}
+.htask-ico{
+  flex:none;display:grid;place-items:center;width:32px;height:32px;
+  background:var(--gold) !important;color:#05070c !important;
+  border:2px solid #05070c !important;box-shadow:none !important;
+  font-size:15px;font-weight:900;
+}
+.home-task.has-ready .htask-ico{
+  background:var(--purple) !important;
+  box-shadow:none !important;
+}
+.htask-main{flex:1;min-width:0}
+.htask-main b{display:block;font-size:14px;font-weight:900;letter-spacing:.02em;color:var(--ink) !important}
+.htask-main small{display:block;margin-top:2px;font-size:10.5px;font-weight:800;color:var(--muted) !important}
+.htask-arrow{
+  flex:none;font-size:11px;font-weight:900;color:var(--gold) !important;
+  border:1.5px solid var(--edge);padding:3px 7px;background:#080b11;
+}
+#view-players .home-task .htask-ico{color:#05070c !important}
+#view-players .home-task .htask-main b{color:var(--ink) !important}
+#view-players .home-task .htask-main small{color:var(--muted) !important}
+#view-players .home-task .htask-arrow{color:var(--gold) !important}
+.home-task .setquest-panel{
+  display:none;margin:0 !important;padding:0 12px 12px !important;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+}
+.home-task .setquest-panel.show{display:block !important}
+.home-task .setquest-filters{display:none !important}
+.home-task .setquest-summary{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin:0 0 8px;padding:8px 0 0;border-top:1px solid var(--edge);
+}
+.home-task .setquest-summary b{color:var(--gold) !important}
+.home-task .setquest-summary span{color:var(--muted) !important}
+.home-task .setquest-close{
+  display:grid;place-items:center;
+  width:30px;height:30px;padding:0;align-self:center;
+  border-radius:50%;
+  background:#0b1c32;
+  border:1px solid rgba(104,146,196,.42);
+  color:var(--text) !important;
+  -webkit-text-fill-color:var(--text) !important;
+  font-size:16px;font-weight:900;line-height:1;
+  box-shadow:none;
+  cursor:pointer;
+}
+.home-task .setquest-close *{color:var(--text) !important}
+
+/* 背包：恢复本地备份按钮 —— 亮金色底、黑色字 */
+#bagRestoreBtn{
+  background:linear-gradient(180deg,#ffe08a 0%,#f2c95d 55%,#d9a72e 100%) !important;
+  background-image:linear-gradient(180deg,#ffe08a 0%,#f2c95d 55%,#d9a72e 100%) !important;
+  color:#05070c !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+  box-shadow:none !important;
+  font-weight:900;
+}
+#bagRestoreBtn *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+.home-task .setquest-list{
+  max-height:min(46vh,360px) !important;
+  overflow:auto;
+}
+
+/* ---------- 首页三个入口 ---------- */
+.home-tile{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#checkinBtn{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+#timedTool,
+#view-players #timedTool.home-tile{
+  background:var(--purple) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+#scoutBtn{
+  background:var(--green) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+#checkinBtn *,
+#timedTool *,
+#scoutBtn *{color:#05070c !important}
+.home-tile .ht-ico{
+  background:var(--silver-3) !important;
+  border:2px solid #05070c !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#checkinBtn .ht-ico{background:var(--gold-3) !important}
+#timedTool .ht-ico{background:var(--purple-3) !important}
+#scoutBtn .ht-ico{background:var(--green-3) !important}
+.home-tile .ht-dot{background:#05070c !important}
+.home-tile .ht-hot,
+.home-tile .ht-mark,
+.home-tile .ht-fast{
+  background:#05070c !important;
+  color:var(--gold) !important;
+  border:1.5px solid #05070c !important;
+  border-radius:0 !important;
+}
+#checkinBtn .ht-hot,
+#timedTool .ht-hot,
+#scoutBtn .ht-hot,
+#checkinBtn .ht-fast,
+#timedTool .ht-fast,
+#scoutBtn .ht-fast{color:var(--gold) !important}
+#timedTool .ht-fast,
+#timedTool .ht-hot,
+#checkinBtn .ht-hot,
+#scoutBtn .ht-hot{
+  background:#05070c !important;
+  color:var(--gold) !important;
+  border:1.5px solid #05070c !important;
+  box-shadow:none !important;
+}
+#view-players #timedTool .ht-fast{
+  top:auto !important;
+  bottom:4px !important;
+  background:#05070c !important;
+  color:var(--gold) !important;
+  border:1.5px solid #05070c !important;
+  box-shadow:none !important;
+  font-size:8px !important;
+  height:14px !important;
+  line-height:1.1 !important;
+  padding:1px 4px !important;
+}
+/* 顶部三入口缩小：降低高度、图标和字号，保留三色块 */
+#view-players .home-get-row .home-tile{
+  height:96px !important;
+  min-height:96px !important;
+  max-height:96px !important;
+  padding:6px 4px !important;
+  justify-content:center !important;
+}
+#view-players .home-get-row .home-tile .ht-ico{
+  width:28px !important;
+  height:28px !important;
+  padding:2px !important;
+  margin-bottom:3px !important;
+}
+#view-players .home-get-row .home-tile b{
+  font-size:11px !important;
+  line-height:1.15 !important;
+  margin:0 !important;
+}
+#view-players .home-get-row .home-tile .ht-tip{
+  font-size:8px !important;
+  line-height:1.1 !important;
+}
+#view-players #timedTool .ht-tip,
+#view-players #scoutBtn .ht-tip{
+  top:4px !important;
+  bottom:auto !important;
+}
+#view-players #timedTool .ht-dot,
+#view-players #scoutBtn .ht-dot{top:6px !important}
+#timedTool .ht-tip,
+#scoutBtn .ht-tip{color:#05070c !important;opacity:.75 !important}
+.home-tile .ht-vip{display:none !important}
+
+/* ---------- 球场 / 首发 / 替补 ---------- */
+.p-slot{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.p-slot.empty{
+  background:#080b11 !important;
+  border:2px dashed var(--edge) !important;
+  box-shadow:none !important;
+  color:var(--muted) !important;
+}
+.bond-row{color:var(--muted) !important}
+.bond-chip{
+  background:var(--card-2) !important;
+  color:var(--ink) !important;
+  border:1.5px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+.bond-chip.hot,
+.bond-chip.star-train{background:var(--gold) !important;color:#05070c !important;border-color:#05070c !important}
+.bond-chip.team{background:rgba(176,124,255,.14) !important;color:var(--purple-3) !important;border-color:rgba(176,124,255,.45) !important}
+.bond-chip.nation{background:rgba(104,240,160,.12) !important;color:var(--green) !important;border-color:rgba(104,240,160,.40) !important}
+.bond-chip.attr{background:rgba(242,201,93,.12) !important;color:var(--gold) !important;border-color:rgba(242,201,93,.40) !important}
+.bond-chip.near{background:#080b11 !important;color:var(--muted) !important;border-color:var(--edge) !important}
+.bond-sum,
+.power-pill,
+.power-mod{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  color:var(--ink) !important;
+  box-shadow:none !important;
+}
+.power-pill,
+.power-mod *{color:var(--ink) !important}
+.bench-row .empty,
+.home-shelf .empty{
+  background:#080b11 !important;
+  border:2px dashed var(--edge) !important;
+  color:var(--muted) !important;
+  border-radius:0 !important;
+}
+
+/* 羁绊详情 */
+#bondOverlay .bond-detail-total{
+  background:var(--gold) !important;
+  border:2px solid #05070c !important;
+  color:#05070c !important;
+  box-shadow:none !important;
+}
+#bondOverlay .bond-detail-row{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  color:var(--ink) !important;
+}
+#bondOverlay .bond-detail-row.near{
+  background:rgba(176,124,255,.10) !important;
+  border-color:rgba(176,124,255,.45) !important;
+}
+
+/* ---------- 提升 / 收集 ---------- */
+.forge-panel,
+.forge-arena,
+.forge-row,
+.star-invest,
+.dust-bar{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.forge-sticky{background:var(--card) !important}
+#view-forge .collect-summary{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  box-shadow:none !important;
+}
+#view-forge .collect-summary *{color:var(--ink) !important}
+#view-forge .collect-summary b,
+.collect-summary-top b,
+.collect-list-head span{color:var(--gold) !important}
+.collect-bars .fill.gS{background:var(--purple) !important}
+.collect-bars .fill.gA{background:var(--gold) !important}
+.collect-bars .fill.gB{background:var(--green) !important}
+.collect-bars .fill.gC{background:var(--silver) !important}
+.collect-pct-track{
+  background:#05070c !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+.collect-pct-track i{
+  background:linear-gradient(90deg,var(--gold-2),var(--gold)) !important;
+  box-shadow:none !important;
+}
+.collect-bars .collect-bar{
+  background:var(--card-2) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.collect-bars .collect-bar .track{
+  background:#05070c !important;
+  border:1px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+.collect-bars .collect-bar .g.S{background:var(--purple) !important;color:#05070c !important}
+.collect-bars .collect-bar .g.A{background:var(--gold) !important;color:#05070c !important}
+.collect-bars .collect-bar .g.B{background:var(--green) !important;color:#05070c !important}
+.collect-bars .collect-bar .g.C{background:var(--silver) !important;color:#05070c !important}
+.collect-bar .g.lab-wide{background:transparent !important;color:var(--ink) !important}
+.dust-bar b,
+.dust-bar #dustHave{color:var(--gold) !important}
+.dust-bar *{color:var(--ink) !important}
+#mergeBtn:disabled{background:#080b11 !important;color:var(--muted) !important;box-shadow:none !important;
+  color:var(--ink) !important;
+  border-color:var(--edge) !important;
+}
+#ruleOverlay .rule-body section,
+#ruleOverlay .rule-body section *{color:var(--ink) !important}
+.forge-fuse-table .ff-head{background:var(--purple) !important;color:#05070c !important}
+.forge-fuse-table .ff-head *{color:#05070c !important}
+.forge-arena .forge-plus,
+.forge-eq{color:var(--muted) !important}
+
+/* 材料 / 合成槽 */
+.mat-slot,
+.out-slot.mystery{
+  background:#080b11 !important;
+  border:2px dashed var(--edge) !important;
+  color:var(--muted) !important;
+}
+.mat-slot.filled,
+.out-slot.has{
+  background:var(--card) !important;
+  border-style:solid !important;
+  box-shadow:none !important;
+}
+.mat-slot.active-slot:not(.has),
+.out-slot.active-slot:not(.has),
+.out-slot.star-focus:not(.has){
+  background:rgba(176,124,255,.12) !important;
+  border:2px dashed var(--purple) !important;
+  box-shadow:none !important;
+  color:var(--purple-3) !important;
+}
+.out-slot.active-slot:not(.has) *,
+.out-slot.star-focus:not(.has) *{color:var(--purple-3) !important}
+.forge-arena.star-mode .out-slot.active-slot:not(.has){
+  background:rgba(176,124,255,.12) !important;
+  border:2px dashed var(--purple) !important;
+  box-shadow:none !important;
+}
+.forge-arena.star-mode .out-slot.active-slot:not(.has) .ph{color:var(--purple-3) !important}
+/* 已放入球员的槽位：实线深色边框，不再显示紫色虚线框 */
+.out-slot.has{border:1.5px solid var(--edge) !important}
+/* 特训/分解聚焦槽放入卡后：保持方角容器，卡片完整显示不裁切 */
+.forge-arena.star-mode .out-slot.star-focus.has{
+  border-radius:0 !important;
+  aspect-ratio:auto;height:auto;
+}
+.forge-arena.star-mode .out-slot.star-focus.has .star-card-art{
+  position:relative;inset:auto;width:100%;height:auto;overflow:visible;background:transparent;
+}
+.forge-arena.star-mode .out-slot.star-focus.has .star-card-art .pcard{
+  border-radius:0 !important;width:100%;height:auto;display:block;
+}
+.forge-arena.star-mode .out-slot.star-focus.has .star-card-art img{
+  object-fit:contain;
+}
+.rate{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  box-shadow:none !important;
+}
+
+/* 图鉴卡外壳：只保留卡面自身的框 */
+#albumGrid .album-card{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+}
+#albumGrid .album-lock-tag{
+  background:#05070c !important;
+  color:var(--silver) !important;
+  border:1.5px solid var(--edge-strong) !important;
+  border-radius:0 !important;
+}
+#albumGrid .album-dup{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:1.5px solid #05070c !important;
+  border-radius:0 !important;
+}
+
+/* ---------- 战斗 / 排行榜 ---------- */
+.raid-block{background:var(--card) !important}
+.raid-block-head h3{color:var(--ink) !important}
+.raid-meta{color:var(--gold) !important}
+.raid-board-row{
+  background:var(--card-2) !important;
+  border:2px solid var(--edge) !important;
+  box-shadow:none !important;
+}
+.raid-board-row.me{
+  background:rgba(176,124,255,.12) !important;
+  border-color:rgba(176,124,255,.55) !important;
+}
+.raid-board-row .rk{color:var(--ink) !important}
+.raid-board-row.top1 .rk{background:var(--gold) !important;color:#05070c !important;border:2px solid #05070c !important}
+.raid-board-row.top2 .rk{background:var(--silver) !important;color:#05070c !important;border:2px solid #05070c !important}
+.raid-board-row.top3 .rk{background:var(--purple-3) !important;color:#05070c !important;border:2px solid #05070c !important}
+.raid-board-row .nm,
+.raid-board-row .pw{color:var(--ink) !important}
+.raid-board-row .pw{color:var(--gold) !important}
+.raid-board-me{
+  background:var(--card-2) !important;
+  border:2px dashed var(--edge) !important;
+  color:var(--ink) !important;
+}
+.raid-board-me *{color:var(--ink) !important}
+.raid-board-me .pw{color:var(--gold) !important}
+.raid-pk-stack .match-cta{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2.5px solid #05070c !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.raid-pk-stack .match-cta *{color:#05070c !important}
+.raid-pk-stack .match-cta.stage-cta{
+  background:var(--gold) !important;color:#05070c !important;
+}
+#view-raid .raid-pk-stack .draft-cta{
+  background:var(--purple) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+#view-raid .raid-pk-stack .draft-cta *{color:#05070c !important}
+.unlock-chip{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  border-radius:0 !important;
+}
+
+/* ---------- 关卡 ---------- */
+.stage{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge) !important;
+  box-shadow:none !important;
+}
+.stage:before{background:var(--gold) !important}
+.stage .num{
+  background:var(--gold) !important;
+  border:2px solid #05070c !important;
+  color:#05070c !important;
+}
+.stage .info b{color:var(--ink) !important}
+.stage .info span{color:var(--muted) !important}
+.stage .stage-foe{color:var(--purple-3) !important}
+.stage .go,
+.stage .stage-ad-btn{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+.stage .go[disabled],
+.stage .go:disabled{
+  background:#080b11 !important;
+  color:var(--muted) !important;
+  border-color:var(--edge) !important;
+  box-shadow:none !important;
+}
+.stage.cleared .go[disabled],
+.stage.cleared .go:disabled{
+  background:var(--green) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+#view-stages .stage{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge) !important;
+  box-shadow:none !important;
+}
+#view-stages .stage.locked{
+  background:#080b11 !important;
+  border-color:var(--edge) !important;
+  box-shadow:none !important;
+}
+#view-stages .stage.locked .info b,
+#view-stages .stage.locked .info span{color:var(--muted) !important}
+#view-stages .stage .pow{color:var(--gold) !important}
+#view-stages .stage-list{
+  background-color:transparent !important;
+  background-image:linear-gradient(90deg,transparent 22px,var(--gold) 22px,var(--gold) 25px,transparent 25px) !important;
+}
+
+/* ---------- 实时列表 ---------- */
+.live-list .row,
+.live-shift-item{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+
+/* ---------- 弹层 / 结算 ---------- */
+.overlay,
+#battleOverlay.overlay,
+.overlay.show{background:rgba(2,4,8,.78) !important}
+.sheet,
+.detail-sheet,
+.notice-sheet,
+.bag-sheet,
+.clutch-sheet{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.sheet :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,label,div){color:inherit !important}
+.sheet .btn.red *,
+.sheet .btn.gold *{color:#05070c !important}
+.sheet .btn.ghost *{color:var(--ink) !important}
+
+/* 详情弹层：卡面特效容器在弹层里会叠出白色底，改为静态卡面 */
+#detailOverlay .sheet h3{color:var(--ink) !important}
+#detailOverlay #dSub{color:var(--muted) !important}
+#detailOverlay .detail-info,
+#detailOverlay .detail-info *{color:var(--ink) !important}
+#detailOverlay .bar-row{color:var(--muted) !important}
+#detailOverlay .bar{background:#080b11 !important;border:1px solid var(--edge) !important}
+#detailOverlay .bar i{background:var(--gold) !important}
+#detailOverlay #dClose{
+  background:var(--silver) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+#bagClose,
+#checkinClose,
+#bondClose,
+#dustShopClose,
+#acquireLogClose{
+  background:var(--silver) !important;
+  background-image:none !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+#detailOverlay .uc-fx,
+#detailOverlay .uc-holo,
+#detailOverlay .uc-sweep,
+#detailOverlay .uc-aura{display:none !important}
+#detailOverlay .detail-art{
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  outline:none !important;
+}
+.reward-box{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.reward-box *{color:inherit !important}
+.reward-box > b{color:var(--gold) !important}
+.box-score{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.box-score *{color:inherit !important}
+.box-head b{color:var(--gold) !important}
+.box-score table th,
+.box-score table td{
+  color:var(--ink) !important;
+  border-color:var(--edge) !important;
+}
+.box-score thead tr{background:var(--purple) !important}
+.box-score thead th{color:#05070c !important}
+.box-score tbody tr{background:var(--card) !important}
+.box-score tbody tr:nth-child(even){background:var(--card-2) !important}
+.box-score .box-scroll{background:var(--card) !important}
+.box-score .box-head{background:var(--card) !important;color:var(--ink) !important}
+
+/* ---------- 对战面板 / 文字直播 ---------- */
+#battleOverlay .battle-sheet,
+.battle-sheet{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.battle-sheet :where(h1,h2,h3,h4,p,span,b,em,small,li,strong,label,div){color:inherit !important}
+.battle-sheet .live-score,
+.battle-sheet .live-score.cinema{color:var(--gold) !important;text-shadow:none !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+.battle-sheet .tipoff{
+  background:var(--gold) !important;color:#05070c !important;
+  border:2px solid #05070c !important;border-radius:0 !important;
+}
+.battle-sheet .bmsg,
+.battle-sheet .vs-pow{color:var(--gold) !important}
+.battle-sheet .vs-row,
+.battle-sheet .vs-court{background:transparent !important}
+.battle-sheet .vs-pow-strip{
+  background:var(--card-2) !important;
+  border:2px solid var(--edge) !important;
+  color:var(--ink) !important;
+}
+.battle-sheet .vs-pow-strip .me{color:var(--gold) !important}
+.battle-sheet .vs-pow-strip .opp{color:var(--purple-3) !important}
+.battle-sheet .vs-pow-strip .sep{color:var(--muted) !important}
+.battle-sheet .btn.red *{color:#05070c !important}
+
+#battleOverlay .live-feed{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#battleOverlay .live-feed .lf-head{
+  background:#05070c !important;
+  color:var(--ink) !important;
+  border-bottom:2px solid var(--edge) !important;
+}
+#battleOverlay .live-feed .lf-title{color:var(--gold) !important}
+#battleOverlay .live-feed .lf-btn{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+#battleOverlay .live-feed .lf-live-dot{background:var(--gold) !important;box-shadow:none !important;
+  color:var(--ink) !important;
+  border-bottom:1px solid var(--edge) !important;
+  border-left:3px solid var(--muted) !important;
+}
+#battleOverlay .live-feed .lf-row.me{border-left-color:var(--gold) !important}
+#battleOverlay .live-feed .lf-row.opp{border-left-color:var(--purple) !important}
+#battleOverlay .live-feed .lf-row.neutral{border-left-color:var(--silver-2) !important}
+#battleOverlay .live-feed .lf-row.final{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border-top:2px solid #05070c !important;
+}
+#battleOverlay .live-feed .lf-row.final *{color:#05070c !important}
+#battleOverlay .live-feed .lf-avatar{
+  background:#080b11 !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+#battleOverlay .live-feed .lf-avatar.me{border-color:var(--gold) !important}
+#battleOverlay .live-feed .lf-avatar.opp{border-color:var(--purple) !important}
+#battleOverlay .live-feed .lf-avatar.neutral{background:#05070c !important;color:var(--ink) !important}
+#battleOverlay .live-feed .lf-avatar .img-miss{background:#080b11 !important;color:var(--muted) !important}
+#battleOverlay .live-feed .lf-clock{color:var(--muted) !important}
+#battleOverlay .live-feed .lf-team{color:var(--gold) !important}
+#battleOverlay .live-feed .lf-row.opp .lf-team{color:var(--purple-3) !important}
+#battleOverlay .live-feed .lf-row.neutral .lf-team{color:var(--muted) !important}
+#battleOverlay .live-feed .lf-text,
+#battleOverlay .live-feed .lf-score{color:var(--ink) !important}
+#battleOverlay .live-feed .lf-foot{
+  background:var(--card) !important;
+  color:var(--gold) !important;
+  border-top:2px solid var(--edge) !important;
+}
+#battleOverlay .live-feed .lf-foot .lf-live-dot{background:var(--gold) !important;box-shadow:none !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+#battleOverlay > .battle-foot #lootGoBtn{
+  background:var(--purple) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+
+/* ---------- 背包 ---------- */
+.bag-cell{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.bag-cell .bc-name{color:var(--ink) !important}
+.bag-cell .bc-n{color:var(--gold) !important}
+.bag-cell .bc-desc{color:var(--muted) !important}
+.bag-save-state{color:var(--muted) !important}
+.bag-restore-btn{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border-color:var(--edge) !important;
+}
+
+/* ---------- 每日签到 ---------- */
+.checkin-screen{background:rgba(2,4,8,.82) !important;color:var(--ink) !important}
+.checkin-sheet{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.checkin-sheet h2{color:var(--gold) !important}
+.checkin-sheet .sub{color:var(--muted) !important}
+.check-day{
+  background:var(--card-2) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.check-day.today{
+  background:var(--gold) !important;
+  border-color:#05070c !important;
+  color:#05070c !important;
+  box-shadow:none !important;
+}
+.check-day b,
+.check-day .prize{color:inherit !important}
+.check-day .done{color:var(--muted) !important}
+.check-day.today .done{color:rgba(5,7,12,.6) !important}
+/* 关闭按钮与「签到领取」同外形 */
+#checkinClose{border-radius:10px !important}
+
+/* ---------- 任务 ---------- */
+.setquest-card{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.setquest-card *{color:inherit !important}
+.sq-title{color:var(--ink) !important}
+.sq-sub{color:var(--muted) !important}
+.sq-reward{color:var(--gold) !important}
+.sq-track{
+  background:#05070c !important;
+  border:1.5px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+.sq-track i{background:var(--green) !important}
+.sq-n{color:var(--ink) !important}
+.sq-claim{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  color:var(--ink) !important;
+  box-shadow:none !important;
+}
+.sq-claim:not(:disabled){
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border-color:#05070c !important;
+  box-shadow:none !important;
+}
+.sq-claim:disabled{background:#080b11 !important;color:var(--muted) !important;box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.scout-hero{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.scout-screen h2{color:var(--gold) !important}
+.scout-screen .scout-sub{color:var(--muted) !important}
+.scout-odds{
+  background:var(--card) !important;
+  border:2px solid var(--edge) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.scout-odds *{color:var(--ink) !important}
+.scout-odds .od{background:var(--card-2) !important;border-color:var(--edge) !important}
+.scout-odds .pity-m{background:var(--card-2) !important;border-color:var(--edge) !important}
+.scout-actions .btn.ghost{background:var(--card) !important;border-color:var(--edge-strong) !important;color:var(--ink) !important}
+
+/* ---------- 领取 / 招募揭晓 ---------- */
+.claim-screen,
+#claimScreen{
+  background:#05070c !important;
+  color:var(--ink) !important;
+}
+#claimKeep,
+.claim-actions #claimKeep{
+  background:var(--gold) !important;
+  background-image:none !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+.claim-wrap{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.claim-screen h2{color:var(--gold) !important}
+.claim-screen .claim-lab{color:var(--muted) !important}
+
+/* ---------- 选秀 / 自选 / 图鉴 / 规则 ---------- */
+.draft-screen{background:rgba(2,4,8,.82) !important}
+.draft-shell{
+  background:var(--card) !important;
+  border:3px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.draft-head{background:#05070c !important;color:var(--ink) !important;border-bottom:2px solid var(--edge) !important}
+.draft-head-main small{color:var(--gold) !important}
+.draft-x{background:var(--silver) !important;color:#05070c !important;border:2px solid #05070c !important;box-shadow:none !important;
+  border-color:var(--edge) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.draft-track{background:repeating-linear-gradient(90deg,#0b0e14 0 10%,#111722 10% 20%) !important;border-color:var(--edge) !important;box-shadow:none !important;border-color:var(--green) !important}
+.draft-zone.perfect{background:var(--gold) !important;box-shadow:none !important;box-shadow:none !important;color:#05070c !important;border-color:#05070c !important;box-shadow:none !important;color:var(--ink) !important;border-color:var(--edge) !important;box-shadow:none !important;box-shadow:none !important;box-shadow:none !important;border-color:var(--edge) !important}
+.draft-result-bar i{background:var(--gold) !important}
+.draft-adbar>button{background:var(--gold) !important;color:#05070c !important;border-color:#05070c !important;box-shadow:none !important;color:var(--gold) !important;border-color:var(--gold) !important}
+
+.atlas-screen{background:rgba(2,4,8,.82) !important}
+.atlas-sheet{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.atlas-sheet .atlas-head h2{color:var(--gold) !important}
+.atlas-sheet .sub{color:var(--muted) !important}
+.atlas-back{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+.atlas-ex-flow{
+  background:rgba(242,201,93,.12) !important;
+  color:var(--gold) !important;
+  border-color:rgba(242,201,93,.40) !important;
+}
+.atlas-foot .btn{
+  background:var(--silver) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+.atlas-ex{
+  background:var(--card-2) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.atlas-ex.ready{border-color:rgba(242,201,93,.55) !important}
+.atlas-ex.on{border-color:var(--gold) !important;box-shadow:none !important;color:#05070c !important}
+.atlas-ex .ex-mat-tag.miss{background:#080b11 !important;color:var(--muted) !important;border-color:var(--edge) !important}
+#ruleOverlay .sheet{
+  background:linear-gradient(180deg,#0d2038 0%,#091528 100%) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:16px !important;
+  box-shadow:none !important;
+}
+#ruleOverlay h3{color:var(--gold) !important}
+#ruleOverlay .rule-body section{background:var(--card-2) !important;border:2px solid var(--edge) !important}
+#ruleOverlay .rule-body section *{color:var(--ink) !important}
+#ruleOverlay .rule-body h4{color:var(--gold) !important}
+#ruleOverlay .rule-body p,
+#ruleOverlay .rule-body b{color:var(--ink) !important}
+.rule-help-btn{
+  background:var(--card) !important;color:var(--ink) !important;
+  border:2px solid var(--edge) !important;box-shadow:none !important;
+}
+
+.vip-pick-screen{background:rgba(2,4,8,.82) !important}
+.vip-pick-hero{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+.vip-pick-hero h2{color:var(--gold) !important}
+.vip-pick-hero .vip-pick-sub{color:var(--muted) !important}
+
+/* ---------- 合成结果 / 保护 / 规则浮层 ---------- */
+#fuseClaim .fuse-claim-sheet,
+#fuseProtectOverlay .fuse-protect-sheet,
+.forge-rule-box{
+  background:var(--card) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+#fuseClaim .fuse-claim-card{background:#0a0e16 !important}
+#fuseClaim .fuse-claim-name{
+  background:#0b1c32 !important;
+  border:1px solid rgba(104,146,196,.35) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  color:var(--ink) !important;
+}
+#fuseClaim .fuse-claim-name,
+#fuseClaim .fuse-refund-line,
+#fuseProtectOverlay .fp-sub,
+#fuseProtectOverlay .fp-tip,
+#fuseProtectOverlay .fp-count{color:var(--ink) !important}
+#fuseProtectOverlay .fp-count b{color:var(--gold) !important}
+.forge-rule-box h4{color:var(--gold) !important}
+
+/* ---------- 新手引导 ---------- */
+.guide-tip{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2.5px solid var(--edge-strong) !important;
+  box-shadow:none !important;
+}
+.guide-tip *{color:var(--ink) !important}
+.guide-tip .guide-next{
+  background:var(--gold) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  box-shadow:none !important;
+}
+.guide-tip .guide-skip-inline{color:var(--muted) !important}
+#guideSkip{
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  box-shadow:none !important;
+}
+
+/* ---------- 输入 / 下拉 ---------- */
+input,select,textarea{
+  background:#080b11 !important;
+  color:var(--ink) !important;
+  border:2px solid var(--edge) !important;
+  border-radius:0 !important;
+}
+input::placeholder,textarea::placeholder{color:var(--muted) !important}
+option{background:#0b0e14;color:var(--ink)}
+
+/* ---------- 滚动条 ---------- */
+*{scrollbar-color:var(--silver-2) #080b11}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#080b11}
+*::-webkit-scrollbar-thumb{background:var(--edge-strong);border-radius:8px}
+
+/* ============================================================
+   DEEP BLUE PANEL THEME
+   深蓝底盘 + 细蓝边 + 软投影，替换银色描边和硬投影。
+   参考：深海军蓝卡片、圆角、彩色功能图标。
+   ============================================================ */
+html,body{
+  background:#050b16 !important;
+  color:var(--text) !important;
+}
+body{
+  background:
+    radial-gradient(ellipse 60% 34% at 50% -6%,rgba(41,96,158,.22),transparent 70%),
+    radial-gradient(ellipse 45% 26% at 12% 8%,rgba(176,124,255,.07),transparent 68%),
+    #050b16 !important;
+  background-image:
+    linear-gradient(rgba(104,146,196,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(104,146,196,.045) 1px,transparent 1px) !important;
+  background-size:30px 30px !important;
+  background-attachment:fixed !important;
+}
+.app{background:transparent !important}
+
+/* 深蓝底盘：所有主要区域 */
+.panel,
+.home-wall-board,
+.home-task,
+#view-players .home-shelf,
+.raid-block,
+.sortie-card,
+.forge-sticky,
+.collect-summary,
+.collect-dims,
+.collect-bars,
+.collect-chip-row,
+.collect-toolbar,
+.collect-list-head,
+.setquest-panel,
+.setquest-card,
+.stage,
+.sheet,
+.detail-sheet,
+.notice-sheet,
+.bag-sheet,
+.clutch-sheet,
+.reward-box,
+.box-score,
+.bag-cell,
+.checkin-sheet,
+.check-day,
+.rate,
+.atlas-sheet,
+.draft-shell,
+.vip-pick-hero,
+.claim-wrap,
+.scout-hero,
+.fuse-claim-sheet,
+.fuse-protect-sheet,
+.forge-rule-box,
+#view-forge .mat-filter-panel{
+  background:linear-gradient(180deg,#0d2038 0%,#091528 100%) !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+  color:var(--text) !important;
+}
+.panel,
+.home-wall-board,
+.raid-block,
+.sortie-card,
+.sheet,
+.box-score,
+.reward-box{border-radius:16px !important}
+
+/* 顶部入口：深蓝卡 + 彩色图标 */
+#view-players .home-get-row .home-tile{
+  background:linear-gradient(180deg,#0d2038 0%,#091528 100%) !important;
+  color:var(--text) !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row .home-tile *{color:var(--text) !important}
+#view-players .home-get-row .home-tile b{
+  color:var(--text) !important;
+  font-size:11px !important;
+}
+#view-players .home-get-row .home-tile .ht-tip{
+  color:var(--muted) !important;
+}
+#view-players .home-get-row .home-tile .ht-ico{
+  border:0 !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  width:30px !important;
+  height:30px !important;
+  padding:2px !important;
+}
+#checkinBtn .ht-ico{background:var(--gold) !important}
+#timedTool .ht-ico{background:var(--purple) !important}
+#scoutBtn .ht-ico{background:var(--green) !important}
+#checkinBtn .ht-ico img{filter:none !important}
+#timedTool .ht-ico img,
+#scoutBtn .ht-ico img{filter:brightness(0) invert(1) !important}
+#view-players .home-get-row .home-tile .ht-dot{
+  background:var(--gold) !important;
+  border:2px solid #050b16 !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row .home-tile .ht-fast,
+#view-players #timedTool .ht-fast{
+  background:rgba(242,201,93,.12) !important;
+  color:var(--gold) !important;
+  border:1px solid rgba(242,201,93,.42) !important;
+  border-radius:6px !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row .home-tile .ht-hot,
+#view-players .home-get-row .home-tile .ht-mark{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  border:0 !important;
+  border-radius:6px !important;
+}
+
+/* 每日任务：跟随三入口下方，深蓝底盘 */
+#view-players .home-task{
+  margin:10px 0 12px !important;
+  background:linear-gradient(180deg,#0d2038 0%,#091528 100%) !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:14px !important;
+  box-shadow:none !important;
+}
+.home-task-head{padding:10px 12px !important}
+.htask-ico{
+  border:0 !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  background:var(--gold) !important;
+  color:#050b16 !important;
+}
+.home-task.has-ready .htask-ico{
+  background:var(--purple) !important;
+  color:#050b16 !important;
+}
+.htask-arrow{
+  border:1px solid rgba(104,146,196,.34) !important;
+  border-radius:8px !important;
+  background:#081527 !important;
+}
+.home-task .setquest-panel,
+.home-task .setquest-summary,
+.home-task .setquest-page{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.home-task .setquest-card{
+  background:#0b1c32 !important;
+  border:1px solid rgba(104,146,196,.26) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+
+/* 按钮：圆角 + 软投影，去掉银色硬边 */
+.btn{
+  background:#0b1c32 !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  color:var(--text) !important;
+}
+.btn.red,
+.btn.gold{
+  background:linear-gradient(180deg,#ffda7a,#f2c95d) !important;
+  color:#050b16 !important;
+  border:0 !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+.btn.ghost{
+  background:#0a1729 !important;
+  color:var(--text) !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  box-shadow:none !important;
+}
+.btn:active{transform:translateY(1px) !important;box-shadow:none !important;
+  border:1px solid rgba(104,146,196,.28) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  color:var(--text) !important;
+}
+.bench-filters button.on,
+.mat-bar button.on,
+.album-filters button.on,
+.forge-tabs .tab.on,
+.lineup-tabs button.on,
+.collect-dims button.on,
+.collect-filters button.on,
+.live-tabs button.on,
+.live-filters button.on,
+.setquest-filters button.on,
+#fusePosFilters button.on,
+.loot-pos-filters button.on,
+.box-tabs button.on,
+.mfp-chips button.on{
+  background:linear-gradient(180deg,#ffda7a,#f2c95d) !important;
+  border-color:transparent !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  color:#050b16 !important;
+}
+.collect-grade-filters button[data-ag="S"]{border-top:3px solid var(--purple) !important}
+.collect-grade-filters button[data-ag="A"]{border-top:3px solid var(--gold) !important}
+.collect-grade-filters button[data-ag="B"]{border-top:3px solid var(--green) !important}
+.collect-grade-filters button[data-ag="C"]{border-top:3px solid var(--silver) !important}
+
+/* 底部导航：深蓝底 */
+.nav{
+  background:#081426 !important;
+  border-top:1px solid rgba(104,146,196,.30) !important;
+  box-shadow:none !important;
+}
+.nav button.on{
+  border-radius:12px !important;
+  margin:4px 3px !important;
+  height:calc(100% - 8px) !important;
+  box-shadow:none !important;
+}
+.nav button.on img{filter:brightness(0) !important}
+
+/* 首页任务以外的面板内文字保持亮色 */
+.collect-list-head h3,
+.court-head h3,
+.bench-title h3,
+.section h3,
+.raid-block-head h3{color:var(--text) !important}
+
+/* 关卡 / 弹层小元素 */
+.stage .num{
+  border:0 !important;
+  border-radius:9px !important;
+  box-shadow:none !important;
+}
+.stage .go,
+.stage .stage-ad-btn,
+.stage .go[disabled],
+.stage .go:disabled{
+  border-radius:9px !important;
+  box-shadow:none !important;
+}
+.power-pill,
+.bond-sum{
+  border-radius:9px !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  background:#0b1c32 !important;
+  box-shadow:none !important;
+}
+.home-task .htask-main b{color:var(--text) !important}
+.home-task .htask-main small{color:var(--muted) !important}
+
+/* 全屏层 / 空槽也统一深蓝 */
+#claimScreen,
+#scoutScreen,
+.checkin-screen,
+.draft-screen,
+.atlas-screen,
+.vip-pick-screen{
+  background:#050b16 !important;
+}
+.overlay,
+#battleOverlay.overlay,
+.overlay.show{background:rgba(2,8,18,.80) !important}
+.mat-slot,
+.out-slot,
+.collect-pct-track,
+.collect-bar .track,
+.sq-track{
+  background:#09172a !important;
+  border-radius:12px !important;
+}
+.mat-slot,
+.out-slot.mystery{border-color:rgba(104,146,196,.30) !important}
+.collect-pct-track,
+.collect-bar .track,
+.sq-track{border-radius:6px !important}
+.p-slot.empty,
+.bench-row .empty,
+.home-shelf .empty{
+  background:#09172a !important;
+  border-color:rgba(104,146,196,.30) !important;
+}
+
+/* ============================================================
+   首页顶部：四宫格（签到 / 招募 / 球探 / 每日任务）
+   去掉三个入口图标，任务并入同一排。
+   ============================================================ */
+.home-get-row{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:6px !important;
+}
+#view-players .home-get-row .home-tile{
+  height:88px !important;
+  min-height:88px !important;
+  max-height:88px !important;
+  padding:6px 3px !important;
+  border-radius:12px !important;
+}
+#view-players .home-get-row .home-tile .ht-ico{display:none !important}
+#view-players .home-get-row .home-tile b{
+  font-size:14px !important;
+  line-height:1.1 !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  color:#ffffff !important;
+}
+#view-players #timedTool.home-tile{
+  background:linear-gradient(180deg,#0d2038 0%,#091528 100%) !important;
+  color:var(--text) !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+#view-players #timedTool.home-tile b{color:#ffffff !important}
+#view-players #timedTool.home-tile .ht-tip{color:var(--muted) !important}
+#view-players #timedTool.home-tile .ht-fast{color:var(--gold) !important}
+#view-players #timedTool .ht-tip,
+#view-players #scoutBtn .ht-tip,
+#view-players #homeTaskToggle .ht-tip{
+  top:4px !important;
+  bottom:auto !important;
+  color:var(--muted) !important;
+  font-size:7.5px !important;
+  line-height:1.1 !important;
+  max-width:calc(100% - 6px) !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+#view-players #timedTool .ht-fast{
+  bottom:4px !important;
+  font-size:7.5px !important;
+  height:14px !important;
+  line-height:1.1 !important;
+  padding:1px 3px !important;
+  max-width:calc(100% - 6px) !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+#view-players .home-task-tile .ht-dot{display:none !important}
+#view-players .home-task-tile.has-dot .ht-dot{
+  display:block !important;
+  top:6px !important;
+  right:7px !important;
+  background:var(--gold) !important;
+  border:1.5px solid #050b16 !important;
+  box-shadow:none !important;
+}
+#view-players .home-task-tile.has-dot b{color:var(--gold) !important}
+
+/* 任务展开面板：从四宫格下方铺开 */
+#view-players .home-task{
+  margin:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+}
+/* 每日任务：独立居中弹窗（不再在首页内联展开） */
+#view-players .home-task .setquest-panel{
+  display:none;
+  position:fixed !important;
+  top:0 !important;right:0 !important;bottom:0 !important;left:0 !important;
+  z-index:120 !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:rgba(4,8,18,.82) !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#view-players .home-task .setquest-panel.show{display:flex !important}
+#view-players .home-task .setquest-panel .setquest-filters{
+  display:none !important;
+}
+#view-players .home-task .setquest-panel .setquest-page{
+  width:min(340px,92vw) !important;
+  max-height:min(76vh,640px) !important;
+  overflow:auto !important;
+  background:linear-gradient(180deg,#0d2038 0%,#091528 100%) !important;
+  border:1.5px solid rgba(104,146,196,.32) !important;
+  border-radius:16px !important;
+  box-shadow:0 18px 50px rgba(0,0,0,.55) !important;
+  padding:12px 14px 14px !important;
+  margin:0 !important;
+}
+#view-players .home-task .setquest-panel .setquest-summary{
+  position:sticky !important;
+  top:0 !important;
+  background:linear-gradient(180deg,#0d2038 0%,#0d2038ee 100%) !important;
+  z-index:2 !important;
+}
+
+/* 对比度修复：深蓝底上的黑字 */
+#view-players #timedTool .ht-tip,
+#view-players #scoutBtn .ht-tip{color:var(--muted) !important}
+#view-players .home-wall-board .bond-sum{
+  background:#0b1c32 !important;
+  color:var(--text) !important;
+  border:1px solid var(--edge) !important;
+  border-radius:9px !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .bond-chip{
+  border-radius:8px !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .bond-chip.hot{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  border:0 !important;
+}
+#view-players .home-wall-board .bond-chip.team{
+  background:rgba(176,124,255,.16) !important;
+  color:var(--purple-3) !important;
+  border:1px solid rgba(176,124,255,.35) !important;
+}
+#view-players .home-wall-board .bond-chip.nation{
+  background:rgba(104,240,160,.12) !important;
+  color:var(--green) !important;
+  border:1px solid rgba(104,240,160,.34) !important;
+}
+#view-players .home-wall-board .bond-chip.attr{
+  background:rgba(242,201,93,.12) !important;
+  color:var(--gold) !important;
+  border:1px solid rgba(242,201,93,.34) !important;
+}
+#view-players .home-wall-board .bond-chip.near{
+  background:#0a1a2e !important;
+  color:var(--muted) !important;
+  border:1px solid var(--edge) !important;
+}
+
+/* 提升页：深蓝底上的黑字 */
+#view-forge .forge-fuse-table .ff-row:not(.ff-head),
+#view-forge .forge-fuse-table .ff-row:not(.ff-head) *{color:var(--text) !important}
+#view-forge .forge-fuse-table .ff-row.ff-head,
+#view-forge .forge-fuse-table .ff-row.ff-head *{color:#050b16 !important}
+#view-forge .forge-fuse-table .ff-note{color:var(--muted) !important}
+#view-forge .mat-filter-btn{
+  background:#0b1c32 !important;
+  color:var(--text) !important;
+  border:1px solid var(--edge) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+#view-forge .mat-filter-btn *{color:var(--text) !important}
+#view-forge .mat-filter-btn .mfb-sum{color:var(--gold) !important}
+
+/* ============================================================
+   羁绊 / 球队标签：按稀有度和球队主色上底盘
+   ============================================================ */
+#view-players .home-wall-board .bond-sum[data-kind="sum"]{
+  background:linear-gradient(180deg,#1e4a73,#163857) !important;
+  color:#e7f3ff !important;
+  border:1px solid #4a7aa8 !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .bond-chip{
+  font-size:11.5px !important;
+  line-height:1.25 !important;
+  letter-spacing:.01em !important;
+  padding:3px 8px !important;
+}
+#view-players .home-wall-board .bond-sum{
+  font-size:11.5px !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="team"]{
+  background:var(--bond-bg,#1b4c78) !important;
+  color:var(--bond-ink,#eef4ff) !important;
+  border:1px solid var(--bond-bg,#1b4c78) !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="star"][data-rarity="S"]{
+  background:linear-gradient(180deg,#c79bff,#8b4bff) !important;
+  color:#fff !important;
+  border:1px solid #c79bff !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="star"][data-rarity="A"]{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  border:1px solid var(--gold3) !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="star"][data-rarity="B"]{
+  background:var(--green) !important;
+  color:#050b16 !important;
+  border:1px solid var(--green3) !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="nation"]{
+  background:rgba(104,240,160,.18) !important;
+  color:var(--green) !important;
+  border:1px solid rgba(104,240,160,.42) !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"]{
+  background:rgba(242,201,93,.16) !important;
+  color:var(--gold) !important;
+  border:1px solid rgba(242,201,93,.42) !important;
+  font-size:11.5px !important;
+  font-weight:900 !important;
+}
+/* 徽章属性标签：按属性使用对应颜色 */
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr="three"]{
+  background:#4aa8f0 !important;color:#050b16 !important;border-color:#8fd0ff !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr="reb"]{
+  background:#3ddc8c !important;color:#052114 !important;border-color:#9bffc4 !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr="def"]{
+  background:#b184ff !important;color:#050b16 !important;border-color:#d6b6ff !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr="ath"]{
+  background:#f2c95d !important;color:#050b16 !important;border-color:#ffe5a0 !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr="play"]{
+  background:#c9d9ea !important;color:#050b16 !important;border-color:#eef5ff !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr="atk"]{
+  background:#ff9f5a !important;color:#050b16 !important;border-color:#ffd0a8 !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="attr"][data-attr]{
+  border-radius:8px !important;
+  box-shadow:none !important;
+}
+#view-players .home-wall-board .bond-chip.near[data-kind=""]{
+  background:#0a1a2e !important;
+  color:var(--muted) !important;
+  border:1px solid var(--edge) !important;
+}
+
+/* 球队主色：背景 + 可读的文字色 */
+#view-players .home-wall-board .bond-chip[data-team="ATL"]{--bond-bg:#e03a3e;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="BOS"]{--bond-bg:#007a33;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="BKN"]{--bond-bg:#171717;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="CHA"]{--bond-bg:#00788c;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="CHI"]{--bond-bg:#ce1141;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="CLE"]{--bond-bg:#6f263d;--bond-ink:#ffb81c}
+#view-players .home-wall-board .bond-chip[data-team="DAL"]{--bond-bg:#00538c;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="DEN"]{--bond-bg:#0e2240;--bond-ink:#fec524}
+#view-players .home-wall-board .bond-chip[data-team="DET"]{--bond-bg:#c8102e;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="GSW"]{--bond-bg:#1d428a;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="HOU"]{--bond-bg:#ce1141;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="IND"]{--bond-bg:#002d62;--bond-ink:#fdbb30}
+#view-players .home-wall-board .bond-chip[data-team="LAC"]{--bond-bg:#c8102e;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="LAL"]{--bond-bg:#fdb927;--bond-ink:#552583}
+#view-players .home-wall-board .bond-chip[data-team="MEM"]{--bond-bg:#5d76a9;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="MIA"]{--bond-bg:#98002e;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="MIL"]{--bond-bg:#00471b;--bond-ink:#eee1c6}
+#view-players .home-wall-board .bond-chip[data-team="MIN"]{--bond-bg:#0c2340;--bond-ink:#78be20}
+#view-players .home-wall-board .bond-chip[data-team="NOP"]{--bond-bg:#0c2340;--bond-ink:#e8c55a}
+#view-players .home-wall-board .bond-chip[data-team="NYK"]{--bond-bg:#006bb6;--bond-ink:#f58426}
+#view-players .home-wall-board .bond-chip[data-team="OKC"]{--bond-bg:#007ac1;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="ORL"]{--bond-bg:#0077c0;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="PHI"]{--bond-bg:#006bb6;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="PHX"]{--bond-bg:#1d1160;--bond-ink:#e56020}
+#view-players .home-wall-board .bond-chip[data-team="POR"]{--bond-bg:#e03a3e;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="SAC"]{--bond-bg:#5a2d81;--bond-ink:#c4ced4}
+#view-players .home-wall-board .bond-chip[data-team="SAS"]{--bond-bg:#c4ced4;--bond-ink:#050b16}
+#view-players .home-wall-board .bond-chip[data-team="TOR"]{--bond-bg:#ce1141;--bond-ink:#fff}
+#view-players .home-wall-board .bond-chip[data-team="UTA"]{--bond-bg:#002b5c;--bond-ink:#f9a01b}
+#view-players .home-wall-board .bond-chip[data-team="WAS"]{--bond-bg:#002b5c;--bond-ink:#e31837}
+
+/* 图2 指定：一键最强与替补筛选也要弱色底盘 */
+#autoStart{
+  background:rgba(176,124,255,.15) !important;
+  color:#eadcff !important;
+  border:1px solid rgba(176,124,255,.38) !important;
+  box-shadow:none !important;
+}
+#view-players .bench-filters button{
+  border:1px solid rgba(104,146,196,.24) !important;
+  box-shadow:none !important;
+}
+#view-players .bench-filters button[data-f="ALL"]{background:rgba(242,201,93,.13) !important;color:var(--gold) !important}
+#view-players .bench-filters button[data-f="G"]{background:rgba(88,191,255,.13) !important;color:#9fd8ff !important;border-color:rgba(88,191,255,.28) !important}
+#view-players .bench-filters button[data-f="F"]{background:rgba(176,124,255,.13) !important;color:#d8c2ff !important;border-color:rgba(176,124,255,.28) !important}
+#view-players .bench-filters button[data-f="C"]{background:rgba(104,240,160,.12) !important;color:#a8ffc4 !important;border-color:rgba(104,240,160,.26) !important}
+#view-players .bench-filters button.on{
+  background:linear-gradient(180deg,#ffda7a,#f2c95d) !important;
+  color:#050b16 !important;
+  border-color:transparent !important;
+}
+
+/* ============================================================
+   顶部四宫格：四种颜色底盘
+   签到金 / 任务蓝 / 球探绿 / 招募紫
+   ============================================================ */
+#view-players .home-get-row #checkinBtn{
+  background:linear-gradient(180deg,#ffd66b 0%,#de9c21 100%) !important;
+  border-color:rgba(255,241,196,.92) !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row #checkinBtn b{color:#221601 !important;text-shadow:none !important;
+  border-color:#221601 !important;
+}
+
+#view-players .home-get-row #homeTaskToggle{
+  background:linear-gradient(180deg,#4aa8f0 0%,#1f609f 100%) !important;
+  border-color:rgba(166,219,255,.78) !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row #homeTaskToggle b{color:#ffffff !important}
+#view-players .home-get-row #homeTaskToggle .ht-tip{color:#e2f4ff !important}
+
+#view-players .home-get-row #scoutBtn{
+  background:linear-gradient(180deg,#3ddc8c 0%,#158b50 100%) !important;
+  border-color:rgba(185,255,212,.78) !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row #scoutBtn b{color:#052114 !important;text-shadow:none !important;
+  border-color:rgba(214,182,255,.78) !important;
+  box-shadow:none !important;
+}
+#view-players .home-get-row #timedTool b{color:#ffffff !important}
+#view-players .home-get-row #timedTool .ht-tip{color:#f0e4ff !important}
+#view-players .home-get-row #timedTool .ht-fast{
+  background:#ffd76a !important;
+  color:#2a1600 !important;
+  border-color:#ffd76a !important;
+}
+
+/* 顶部四宫格：文字统一黑色 */
+#view-players .home-get-row #checkinBtn b,
+#view-players .home-get-row #homeTaskToggle b,
+#view-players .home-get-row #scoutBtn b,
+#view-players .home-get-row #timedTool b,
+#view-players .home-get-row #checkinBtn .ht-tip,
+#view-players .home-get-row #homeTaskToggle .ht-tip,
+#view-players .home-get-row #scoutBtn .ht-tip,
+#view-players .home-get-row #timedTool .ht-tip,
+#view-players .home-get-row #checkinBtn .ht-fast,
+#view-players .home-get-row #homeTaskToggle .ht-fast,
+#view-players .home-get-row #scoutBtn .ht-fast,
+#view-players .home-get-row #timedTool .ht-fast,
+#view-players .home-get-row .home-tile .ht-hot,
+#view-players .home-get-row .home-tile .ht-mark{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  text-shadow:none !important;
+}
+
+/* 其他彩色标签同步提亮 */
+#view-players .home-wall-board .bond-sum[data-kind="sum"]{
+  background:linear-gradient(180deg,#2f73a8,#1b4f7a) !important;
+  color:#f1f9ff !important;
+  border-color:#5f9bc6 !important;
+}
+#view-players .home-wall-board .bond-chip[data-kind="star"][data-rarity="S"]{
+  background:linear-gradient(180deg,#d2adff,#8f4dff) !important;
+  color:#fff !important;
+  border-color:#d2adff !important;
+  box-shadow:none !important;
+}
+#autoStart{
+  background:rgba(176,124,255,.28) !important;
+  color:#f4ecff !important;
+  border-color:rgba(196,150,255,.55) !important;
+}
+#view-players .bench-filters button[data-f="ALL"]{background:rgba(242,201,93,.22) !important;color:#ffe5a0 !important}
+#view-players .bench-filters button[data-f="G"]{background:rgba(88,191,255,.22) !important;color:#c8ebff !important;border-color:rgba(88,191,255,.38) !important}
+#view-players .bench-filters button[data-f="F"]{background:rgba(176,124,255,.22) !important;color:#e3d2ff !important;border-color:rgba(176,124,255,.38) !important}
+#view-players .bench-filters button[data-f="C"]{background:rgba(104,240,160,.20) !important;color:#c6ffd8 !important;border-color:rgba(104,240,160,.36) !important}
+
+/* ============================================================
+   提升页：顶部五个 Tab 与收集维度按钮彩色底盘
+   ============================================================ */
+#view-forge .forge-tabs .tab{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  text-shadow:none !important;
+  border:1px solid rgba(5,7,12,.16) !important;
+  opacity:1 !important;
+  filter:brightness(.86) saturate(.95);
+  box-shadow:none !important;
+}
+#view-forge .forge-tabs .tab[data-merge="collect"]{background:linear-gradient(180deg,#ffd66b,#de9c21) !important}
+#view-forge .forge-tabs .tab[data-merge="fuse"]{background:linear-gradient(180deg,#c79bff,#7b45d6) !important}
+#view-forge .forge-tabs .tab[data-merge="break"]{background:linear-gradient(180deg,#6fc0ff,#2c7fbe) !important}
+#view-forge .forge-tabs .tab[data-merge="exchange"]{background:linear-gradient(180deg,#69f0aa,#1b9b5a) !important}
+#view-forge .forge-tabs .tab[data-merge="star"]{background:linear-gradient(180deg,#e3f0fb,#9db9d2) !important}
+#view-forge .forge-tabs .tab.on{
+  filter:none;
+  box-shadow:none !important;
+}
+#view-forge .forge-tabs .tab *{color:#05070c !important;-webkit-text-fill-color:#05070c !important}
+
+#view-forge .collect-dims button{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  text-shadow:none !important;
+  border:1px solid rgba(5,7,12,.16) !important;
+  filter:brightness(.86) saturate(.95);
+  box-shadow:none !important;
+}
+#view-forge .collect-dims button[data-dim="grade"]{background:linear-gradient(180deg,#ffd66b,#de9c21) !important}
+#view-forge .collect-dims button[data-dim="team"]{background:linear-gradient(180deg,#6fc0ff,#2c7fbe) !important}
+#view-forge .collect-dims button[data-dim="attr"]{background:linear-gradient(180deg,#c79bff,#7b45d6) !important}
+#view-forge .collect-dims button[data-dim="nation"]{background:linear-gradient(180deg,#69f0aa,#1b9b5a) !important}
+#view-forge .collect-dims button.on{
+  filter:none;
+  box-shadow:none !important;
+}
+#view-forge .collect-dims button *{color:#05070c !important;-webkit-text-fill-color:#05070c !important}
+
+/* 提升页：拆开连在一起的底盘，和首页一样留出间隔 */
+#view-forge .forge-sticky{
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+}
+#view-forge .forge-tabs{margin-bottom:10px !important}
+#view-forge .forge-head-row{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  margin:0 0 10px !important;
+}
+#view-forge .rule-help-btn{
+  flex:0 0 auto !important;
+  margin:0 !important;
+  padding:6px 14px !important;
+  align-self:flex-start !important;
+  background:#dbe5f5 !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border:1px solid rgba(104,146,196,.45) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  font-size:11px !important;
+  line-height:1.5 !important;
+  white-space:nowrap !important;
+}
+#view-forge .forge-head-row .rule-help-btn:active{
+  transform:none !important;
+  box-shadow:none !important;
+}
+#view-forge .forge-tip{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:9px 12px !important;
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:12px !important;
+  color:#cfe2f5 !important;
+}
+#view-forge .forge-rule-slot{
+  display:flex !important;
+  align-items:flex-start !important;
+  flex:0 0 auto !important;
+}
+#view-forge .fuse-meta-row{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  margin:0 0 10px !important;
+}
+#view-forge .fuse-meta-row .fuse-meta{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  text-align:left !important;
+  line-height:1.5 !important;
+}
+#view-forge .fuse-meta-row:has(.fuse-meta[style*="display: none"]){
+  margin-bottom:0 !important;
+}
+#view-forge .collect-summary,
+#view-forge .collect-dims,
+#view-forge .collect-bars,
+#view-forge .collect-toolbar,
+#view-forge .forge-arena,
+#view-forge .dust-bar,
+#view-forge .setquest-panel,
+#view-forge .forge-fuse-table{
+  margin-bottom:10px !important;
+}
+#view-forge .collect-bars{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+#view-forge .collect-bars .collect-bar{
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+  padding:5px 8px !important;
+  margin:0 !important;
+}
+#view-forge .collect-list-head{margin:4px 0 8px !important}
+
+/* 图3：S/A/B/C 等级块文字改黑 */
+#view-forge .collect-bars .collect-bar .g,
+#view-forge .collect-bars .collect-bar .g *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  -webkit-text-stroke:.45px #05070c !important;
+  text-shadow:none !important;
+}
+/* 球队 / 属性 / 国籍维度：用数据里的队色做底，保证文字可读 */
+#view-forge .collect-bars .collect-bar .g.lab-wide{
+  min-width:46px !important;
+  padding:5px 7px !important;
+  background:var(--cb,#1e4a73) !important;
+  color:var(--ink,#fff) !important;
+  -webkit-text-fill-color:var(--ink,#fff) !important;
+  -webkit-text-stroke:0 !important;
+  border:0 !important;
+  border-radius:8px !important;
+  font-size:12px !important;
+  font-weight:900 !important;
+  line-height:1.15 !important;
+  text-align:center !important;
+  text-shadow:none !important;
+}
+
+/* 收集维度列表：支持内部滑动，行底色跟随球队/国籍/属性主色 */
+#view-forge #collectBars{
+  max-height:min(42vh,340px) !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  padding-right:4px !important;
+}
+#view-forge .collect-bars .collect-bar[style*="--cb"]{
+  background:linear-gradient(
+    90deg,
+    color-mix(in srgb,var(--cb,#1e4a73) 32%,#091528) 0%,
+    #091528 78%
+  ) !important;
+  border:1px solid color-mix(in srgb,var(--cb,#1e4a73) 46%,transparent) !important;
+  border-left:4px solid var(--cb,#1e4a73) !important;
+}
+#view-forge .collect-bars .collect-bar[style*="--cb"] .n{
+  color:color-mix(in srgb,var(--cb,#1e4a73) 45%,#ffffff) !important;
+  -webkit-text-fill-color:color-mix(in srgb,var(--cb,#1e4a73) 45%,#ffffff) !important;
+}
+
+/* 规则说明：表格深色化，文字与表头清晰 */
+#ruleOverlay .rule-body .fuse-table{
+  margin:8px 0 12px !important;
+  background:#0b1c32 !important;
+  border:1px solid rgba(104,146,196,.34) !important;
+  border-radius:10px !important;
+  overflow:hidden !important;
+  color:#eef4ff !important;
+  font-size:12px !important;
+  line-height:1.45 !important;
+}
+#ruleOverlay .rule-body .fuse-row{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 64px 52px !important;
+  border-top:1px solid rgba(104,146,196,.22) !important;
+  background:#0b1c32 !important;
+}
+#ruleOverlay .rule-body .fuse-row:nth-child(even){background:#0e2038 !important}
+#ruleOverlay .rule-body .fuse-row:first-child{border-top:0 !important}
+#ruleOverlay .rule-body .fuse-row > b,
+#ruleOverlay .rule-body .fuse-row > span,
+#ruleOverlay .rule-body .fuse-row > em{
+  padding:7px 8px !important;
+  border-left:1px solid rgba(104,146,196,.20) !important;
+  color:#eef4ff !important;
+  font-style:normal !important;
+  font-weight:900 !important;
+}
+#ruleOverlay .rule-body .fuse-row > b{border-left:0 !important;text-align:left !important;line-height:1.35 !important}
+#ruleOverlay .rule-body .fuse-row > span,
+#ruleOverlay .rule-body .fuse-row > em{text-align:center !important}
+#ruleOverlay .rule-body .fuse-head,
+#ruleOverlay .rule-body .fuse-head > *{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  -webkit-text-fill-color:#050b16 !important;
+  border-color:rgba(5,7,12,.20) !important;
+}
+#ruleOverlay .rule-body .pity-table .fuse-row{grid-template-columns:minmax(0,1fr) 72px !important}
+
+/* ============================================================
+   补充底色 + 胶囊化
+   ============================================================ */
+/* 球探底部三个按钮：与签到领取同外形 */
+.scout-actions .btn{
+  border-radius:10px !important;
+}
+#scoutPick:not([disabled]){
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#221601 !important;
+  border:0 !important;
+}
+#scoutReroll{
+  background:linear-gradient(180deg,#6fc0ff,#2c7fbe) !important;
+  color:#050b16 !important;
+  border:0 !important;
+  border-radius:10px !important;
+}
+#scoutCancel{
+  background:var(--silver) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  border-radius:10px !important;
+}
+
+/* 规则说明按钮 */
+#ruleHelpBtn{
+  background:linear-gradient(180deg,#e3f0fb,#9db9d2) !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  border-radius:10px !important;
+  padding:7px 14px !important;
+  font-weight:900 !important;
+}
+
+/* 收集进度摘要：加蓝色底 */
+#view-forge .collect-summary{
+  background:linear-gradient(180deg,#123a60,#0b2440) !important;
+  border:1px solid rgba(88,191,255,.38) !important;
+  border-radius:14px !important;
+}
+
+/* 收集筛选：全部/已有/未有 胶囊 + 底色 */
+#view-forge .collect-filters button{
+  border-radius:999px !important;
+  border:1px solid rgba(5,7,12,.20) !important;
+  color:#050b16 !important;
+  -webkit-text-fill-color:#050b16 !important;
+  font-weight:900 !important;
+}
+#view-forge .collect-filters button[data-ao="ALL"]{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+}
+#view-forge .collect-filters button[data-ao="owned"]{
+  background:linear-gradient(180deg,#69f0aa,#1b9b5a) !important;
+}
+#view-forge .collect-filters button[data-ao="miss"]{
+  background:linear-gradient(180deg,#e3f0fb,#9db9d2) !important;
+}
+#view-forge .collect-filters button.on{
+  outline:2px solid #05070c !important;
+  outline-offset:-2px !important;
+}
+
+/* 评级筛选：S/A/B/C 胶囊 + 稀有度色 */
+#view-forge .collect-grade-filters button{
+  border-radius:999px !important;
+  border:0 !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  font-weight:900 !important;
+}
+#view-forge .collect-grade-filters button[data-ag="S"]{background:linear-gradient(180deg,#d2adff,#8f4dff) !important}
+#view-forge .collect-grade-filters button[data-ag="A"]{background:linear-gradient(180deg,#ffd66b,#de9c21) !important}
+#view-forge .collect-grade-filters button[data-ag="B"]{background:linear-gradient(180deg,#69f0aa,#1b9b5a) !important}
+#view-forge .collect-grade-filters button[data-ag="C"]{background:linear-gradient(180deg,#e3f0fb,#9db9d2) !important}
+#view-forge .collect-grade-filters button.on{
+  outline:2px solid #05070c !important;
+  outline-offset:-2px !important;
+}
+
+/* 战斗页两个入口：胶囊 */
+#view-raid .raid-pk-stack .match-cta{
+  border-radius:999px !important;
+}
+
+/* 提升页：给合成/特训/兑换等区域补深蓝底盘，并统一胶囊按钮 */
+#view-forge .forge-fuse-table{
+  background:#0b1c32 !important;
+  border:1px solid rgba(104,146,196,.34) !important;
+  border-radius:14px !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  margin-bottom:10px !important;
+}
+#view-forge .forge-fuse-table .ff-row{
+  background:#0b1c32 !important;
+  border-bottom:1px solid rgba(104,146,196,.20) !important;
+  color:#eef4ff !important;
+}
+#view-forge .forge-fuse-table .ff-row:nth-child(even){background:#0e2038 !important}
+#view-forge .forge-fuse-table .ff-row:last-child{border-bottom:0 !important}
+#view-forge .forge-fuse-table .ff-row.ff-head,
+#view-forge .forge-fuse-table .ff-row.ff-head *{
+  background:var(--purple) !important;
+  color:#050b16 !important;
+  -webkit-text-fill-color:#050b16 !important;
+  border-color:rgba(5,7,12,.18) !important;
+}
+#view-forge .forge-fuse-table .ff-row:not(.ff-head) *{color:#eef4ff !important}
+#view-forge .forge-fuse-table .ff-note{color:var(--muted) !important;padding:7px 8px !important}
+
+#view-forge #fusePosFilters{
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:14px !important;
+  padding:8px !important;
+  margin:0 0 10px !important;
+  flex-wrap:wrap !important;
+  gap:6px !important;
+}
+#view-forge #fusePosFilters button,
+#view-forge #exGradeBar button,
+#view-forge .mat-bar button{
+  border-radius:999px !important;
+}
+#view-forge #fusePosFilters button{
+  background:#0b1c32 !important;
+  color:#eef4ff !important;
+  border:1px solid rgba(104,146,196,.28) !important;
+}
+#view-forge #fusePosFilters button.on{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  border-color:#050b16 !important;
+}
+
+#view-forge .forge-arena{
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:14px !important;
+  padding:12px !important;
+  margin-bottom:10px !important;
+}
+#view-forge .dust-bar{
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:12px !important;
+  padding:9px 12px !important;
+  margin-bottom:10px !important;
+}
+#view-forge #exGradeBar{
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:14px !important;
+  padding:8px !important;
+  margin-bottom:10px !important;
+  flex-wrap:wrap !important;
+  gap:6px !important;
+}
+#view-forge #exGradeBar button{
+  background:#0b1c32 !important;
+  color:#eef4ff !important;
+  border:1px solid rgba(104,146,196,.28) !important;
+}
+#view-forge #exGradeBar button.on{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  border-color:#050b16 !important;
+}
+.btn{
+  border-radius:10px !important;
+}
+
+/* 全部/已有/未有：不加彩色底，只保留选中态 */
+#view-forge .collect-filters button[data-ao]{
+  background:#0b1c32 !important;
+  color:#eef4ff !important;
+  -webkit-text-fill-color:#eef4ff !important;
+  border:1px solid var(--edge) !important;
+  border-radius:999px !important;
+}
+#view-forge .collect-filters button[data-ao].on{
+  background:var(--gold) !important;
+  color:#050b16 !important;
+  -webkit-text-fill-color:#050b16 !important;
+  border-color:#050b16 !important;
+}
+
+/* S/A/B/C 评级筛选：方形圆角，不做成圆形 */
+#view-forge .collect-grade-filters button{
+  border-radius:12px !important;
+}
+#view-forge .collect-grade-filters button.on{
+  outline:2px solid #05070c !important;
+  outline-offset:-2px !important;
+}
+
+/* ============================================================
+   关卡页：去掉左侧黄线，重新排版
+   ============================================================ */
+#view-stages .camp-head{
+  align-items:center !important;
+  margin:0 0 12px !important;
+}
+#view-stages .camp-head h3{
+  color:#eef4ff !important;
+  font-size:22px !important;
+  letter-spacing:.04em !important;
+}
+#view-stages #stageBack{
+  background:var(--silver) !important;
+  background-image:none !important;
+  color:#05070c !important;
+  border:2px solid #05070c !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+  font-weight:900 !important;
+  padding:9px 16px !important;
+}
+#view-stages .stage-list{
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  gap:10px !important;
+}
+#view-stages .stage:before{display:none !important}
+#view-stages .stage{
+  margin:0 !important;
+  padding:13px 14px !important;
+  gap:12px !important;
+  border-radius:14px !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  box-shadow:none !important;
+  transform:none !important;
+  align-items:center !important;
+}
+#view-stages .stage.open,
+#view-stages .stage.open:active{transform:none !important}
+#view-stages .stage .num,
+#view-stages .stage.open .num,
+#view-stages .stage.cleared .num,
+#view-stages .stage.locked .num{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  -webkit-text-stroke:.6px #05070c !important;
+  forced-color-adjust:none !important;
+  text-shadow:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:12px !important;
+}
+#view-stages .stage .info{min-width:0}
+#view-stages .stage .info b{font-size:15px !important;line-height:1.25 !important}
+#view-stages .stage .info span{font-size:10.5px !important;line-height:1.4 !important}
+#view-stages .stage .stage-foe{font-size:10.5px !important;line-height:1.45 !important;color:#a9bbd2 !important}
+#view-stages .stage .pow{color:var(--gold) !important}
+#view-stages .stage .go,
+#view-stages .stage .stage-ad-btn{
+  border-radius:10px !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  padding:11px 14px !important;
+  min-width:86px;
+}
+#view-stages .stage.cleared .go,
+#view-stages .stage.cleared .go[disabled],
+#view-stages .stage.cleared .go:disabled{
+  background:var(--green) !important;
+  color:#05070c !important;
+  border:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+#view-stages .stage-actions{min-width:88px;gap:5px}
+#view-stages .stage-cd-lab{color:#ffd3a3 !important;font-size:9.5px !important}
+
+/* ============================================================
+   全局 UI：移除所有阴影，仅保留描边/底色区分
+   ============================================================ */
+button,
+.btn,
+.panel,
+.sheet,
+.home-tile,
+.home-task,
+.home-shelf,
+.nav,
+.nav button,
+.bond-chip,
+.bond-sum,
+.power-pill,
+.bench-filters button,
+.mat-bar button,
+.album-filters button,
+.forge-tabs .tab,
+.lineup-tabs button,
+.collect-dims button,
+.collect-filters button,
+.collect-grade-filters button,
+.collect-bar,
+.stage,
+.stage .go,
+.stage .stage-ad-btn,
+.rate,
+.mat-slot,
+.out-slot,
+.bag-cell,
+.check-day,
+.setquest-card,
+.sq-claim,
+.reward-box,
+.box-score,
+.live-feed,
+.lf-row,
+.draft-shell,
+.draft-score,
+.draft-result,
+.draft-ready,
+.draft-final,
+.draft-chip,
+.draft-x,
+.draft-main-btn,
+.draft-ad-btn,
+.atlas-sheet,
+.atlas-ex,
+.checkin-sheet,
+.scout-hero,
+.claim-wrap,
+.vip-pick-hero,
+.fuse-claim-sheet,
+.fuse-protect-sheet,
+.forge-rule-box,
+#battleOverlay > .battle-foot #bClose,
+#battleOverlay > .battle-foot #lootGoBtn,
+#battleOverlay .live-feed,
+#battleOverlay .battle-sheet{
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+/* 赛后：上半部分可上下滚动，底部返回按钮固定 */
+#battleOverlay .battle-sheet.text-live.live-done.has-exit{
+  max-height:min(calc(92vh - 96px),680px)!important;
+  max-height:min(calc(92dvh - 96px),680px)!important;
+}
+#battleOverlay .battle-sheet.live-done .box-score{overflow:visible!important}
+#battleOverlay .battle-sheet.live-done .box-score .box-scroll{
+  max-height:none!important;overflow:visible!important;
+}
+
+/* 选中态改用描边，不靠阴影 */
+.nav button.on{
+  outline:2px solid #05070c !important;
+  outline-offset:-2px !important;
+}
+#view-forge .forge-tabs .tab.on,
+#view-forge .collect-dims button.on{
+  outline:2px solid #05070c !important;
+  outline-offset:-2px !important;
+}
+#starterPower,
+#view-players .power-pill,
+#autoStart,
+#view-players .court-actions #autoStart,
+.toast{
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
+
+/* 顶部入口保持胶囊状，并修复招募入口底色 */
+#view-players .home-get-row .home-tile{
+  border-radius:16px !important;
+}
+#view-players .home-get-row #timedTool{
+  background:linear-gradient(180deg,#b184ff 0%,#6a35cf 100%) !important;
+  border-color:rgba(214,182,255,.78) !important;
+  border-radius:16px !important;
+}
+#view-forge .forge-tabs .tab{
+  border-radius:999px !important;
+}
+#view-forge .collect-dims button{
+  border-radius:999px !important;
+}
+#view-players .bench-filters button{
+  border-radius:999px !important;
+}
+
+/* 禁用按钮：统一深蓝灰，避免看起来仍可点击 */
+.btn[disabled],
+#scoutPick[disabled],
+#checkinClaim[disabled]{
+  background:#0a1729 !important;
+  background-image:none !important;
+  color:var(--muted) !important;
+  border:1px solid var(--edge) !important;
+  box-shadow:none !important;
+  opacity:1 !important;
+}
+.btn[disabled] *,
+#scoutPick[disabled] *,
+#checkinClaim[disabled] *{color:var(--muted) !important}
+
+/* ============================================================
+   合成：材料库底部弹窗 + 合成槽左右滚动
+   ============================================================ */
+#view-forge .mat-lib-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+#view-forge .mat-sheet-close,
+#view-forge .mat-sheet-actions{display:none}
+#view-forge .mat-sheet-mask{
+  display:none;position:fixed;inset:0;z-index:118;
+  background:rgba(2,6,14,.66);backdrop-filter:blur(2px);
+}
+#view-forge .mat-sheet-mask.show{display:block}
+
+#view-forge .mat-lib.as-sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:120;
+  display:flex;flex-direction:column;
+  max-width:480px;margin:0 auto;
+  height:82dvh;
+  max-height:82dvh;
+  padding:14px 14px calc(12px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#0c1c32 0%,#050b16 100%);
+  border-top:1px solid rgba(104,146,196,.45);
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -18px 40px rgba(2,8,18,.65);
+  transform:translateY(110%);
+  transition:transform .26s cubic-bezier(.22,.9,.3,1);
+  pointer-events:none;
+}
+#view-forge .mat-lib.as-sheet.open{transform:translateY(0);pointer-events:auto}
+#view-forge .mat-lib.as-sheet .mat-lib-head{flex:none;margin-bottom:6px}
+#view-forge .mat-lib.as-sheet .mat-lib-head .section{margin:0;padding:0}
+#view-forge .mat-lib.as-sheet #forgeListTitle{font-size:15px;color:var(--text) !important}
+#view-forge .mat-lib.as-sheet .mat-sheet-close{
+  display:grid;place-items:center;flex:none;
+  width:32px;height:32px;border-radius:50%;
+  background:#0b1c32;border:1px solid rgba(104,146,196,.35);
+  color:var(--text) !important;font-size:18px;font-weight:900;line-height:1;
+}
+#view-forge .mat-lib.as-sheet .mat-bar{flex:none}
+#view-forge .mat-lib.as-sheet .mat-filter-panel{
+  top:calc(100% + 6px) !important;
+  bottom:auto !important;
+  z-index:220 !important;
+  max-height:min(58dvh,440px) !important;
+}
+#view-forge .mat-lib.as-sheet #mergeGrid{
+  flex:1 1 auto;min-height:0;max-height:none;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  align-content:start;
+  grid-auto-rows:max-content;
+  padding-bottom:6px;
+}
+#view-forge .mat-lib.as-sheet .mat-sheet-actions{
+  display:flex;gap:10px;flex:none;
+  padding-top:10px;margin-top:6px;
+  border-top:1px solid rgba(104,146,196,.22);
+}
+#view-forge .mat-lib.as-sheet .mat-sheet-actions .btn,
+#view-forge .mat-lib.as-sheet .mat-sheet-actions .btn.red,
+#view-forge .mat-lib.as-sheet .mat-sheet-actions .btn.ghost{
+  flex:1;margin:0 !important;border-radius:10px !important;
+}
+#view-forge .mat-lib.as-sheet .mat-filter-panel .mfp-title{
+  color:#eef4ff !important;
+  -webkit-text-fill-color:#eef4ff !important;
+}
+#view-forge .mat-lib.as-sheet .mat-filter-panel .mfp-section h4{
+  color:#9fc0e0 !important;
+  -webkit-text-fill-color:#9fc0e0 !important;
+}
+
+/* 材料库选中态：金色描边 + 光晕 */
+#view-forge .mat-lib.as-sheet #mergeGrid .pcard.selected{
+  outline:3px solid var(--gold) !important;
+  outline-offset:2px !important;
+  box-shadow:0 0 0 6px rgba(242,201,93,.20), 0 10px 24px rgba(0,0,0,.55) !important;
+  transform:translateY(-2px);
+  z-index:3;
+  border-radius:8px !important;
+}
+/* 选中球员后：取消按钮改为银色底黑字 */
+#view-forge .mat-lib.as-sheet .mat-sheet-actions.has-pending .btn.ghost{
+  background:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  background-image:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  color:#05070c !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+}
+#view-forge .mat-lib.as-sheet .mat-sheet-actions.has-pending .btn.ghost *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+
+/* 合成页：看广告按钮与开始合成同外形，蓝色底 */
+#view-forge #fuseRateAd,
+#view-forge #moreFuseAd{
+  background:linear-gradient(180deg,#2f7fc4,#17508a) !important;
+  background-image:linear-gradient(180deg,#2f7fc4,#17508a) !important;
+  color:#eef6ff !important;
+  border:1px solid rgba(120,180,240,.48) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+#view-forge #fuseRateAd *,
+#view-forge #moreFuseAd *{
+  color:#eef6ff !important;
+  -webkit-text-fill-color:#eef6ff !important;
+}
+
+#view-forge .forge-row.fuse-row{gap:6px}
+#view-forge .forge-row.fuse-row .fuse-scroll-area{
+  display:flex;align-items:center;gap:6px;
+  flex:1 1 auto;min-width:0;
+  overflow-x:auto;overflow-y:hidden;
+  padding:2px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+  overscroll-behavior:contain;
+  user-select:none;-webkit-user-select:none;cursor:grab;
+}
+#view-forge .forge-row.fuse-row .fuse-scroll-area::-webkit-scrollbar{display:none}
+#view-forge .forge-row.fuse-row > .forge-eq,
+#view-forge .forge-row.fuse-row > .out-slot{flex:0 0 auto}
+#view-forge .forge-row.fuse-row .mat-slot{
+  width:86px;height:116px;flex:0 0 auto;border-radius:12px;
+}
+#view-forge .forge-row.fuse-row .out-slot{
+  width:86px;height:116px;border-radius:12px;
+}
+
+/* ============================================================
+   开局加载界面
+   ============================================================ */
+.boot-screen{
+  position:fixed;inset:0;z-index:2000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:24px;padding:24px;
+  background:radial-gradient(ellipse at 50% 38%,#0d1e34 0%,#050b16 70%);
+  transition:opacity .45s ease;
+}
+.boot-screen.done{opacity:0;pointer-events:none}
+.boot-title{
+  width:min(292px,74vw);height:auto;
+  filter:drop-shadow(0 8px 22px rgba(242,201,93,.28));
+}
+.boot-progress{
+  width:min(300px,78vw);height:9px;border-radius:999px;
+  background:#0a1729;border:1px solid rgba(104,146,196,.32);
+  overflow:hidden;
+}
+.boot-progress i{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#f2c95d,#ffe6a3);
+  transition:width .18s ease;
+}
+.boot-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:min(300px,78vw);
+  font-size:12px;font-weight:800;color:var(--muted);
+}
+.boot-meta .boot-pct{color:var(--gold) !important;font-size:12px}
+
+/* 首页替补筛选：默认深蓝，选中金底白字 */
+#view-players .bench-filters button[data-f]{
+  background:#0b1c32 !important;
+  color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:999px !important;
+  box-shadow:none !important;
+}
+#view-players .bench-filters button[data-f].on{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  border-color:#05070c !important;
+}
+#view-players .bench-filters button[data-f].on *{
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+
+/* 隐藏页面滚动条，保留滚动能力 */
+html{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar{
+  width:0;
+  height:0;
+  display:none;
+}
+
+/* 首页顶部四个入口：统一金属面板底盘 + 白色文字 */
+#view-players .home-get-row #checkinBtn,
+#view-players .home-get-row #homeTaskToggle,
+#view-players .home-get-row #scoutBtn,
+#view-players .home-get-row #timedTool{
+  background:url('assets/home-tile-bg.png') center / 100% 100% no-repeat !important;
+  background-color:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  outline:0 !important;
+  -webkit-tap-highlight-color:transparent !important;
+  overflow:visible !important;
+}
+#view-players .home-get-row #checkinBtn,
+#view-players .home-get-row #homeTaskToggle,
+#view-players .home-get-row #scoutBtn,
+#view-players .home-get-row #timedTool,
+#view-players .home-get-row #checkinBtn *,
+#view-players .home-get-row #homeTaskToggle *,
+#view-players .home-get-row #scoutBtn *,
+#view-players .home-get-row #timedTool *{
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+}
+#view-players .home-get-row #checkinBtn b,
+#view-players .home-get-row #homeTaskToggle b,
+#view-players .home-get-row #scoutBtn b,
+#view-players .home-get-row #timedTool b{
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+#view-players .home-get-row #checkinBtn .ht-tip,
+#view-players .home-get-row #homeTaskToggle .ht-tip,
+#view-players .home-get-row #scoutBtn .ht-tip,
+#view-players .home-get-row #timedTool .ht-tip{
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+}
+#view-players .home-get-row #timedTool .ht-fast{
+  background:rgba(0,0,0,.55) !important;
+  border:1px solid rgba(255,255,255,.35) !important;
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  text-shadow:none !important;
+}
+
+/* 羁绊详情：未激活标签改深底浅字，避免白底白字 */
+#bondOverlay .bond-detail-row.near em{
+  background:#0b1c32 !important;
+  color:#cfe2f5 !important;
+  -webkit-text-fill-color:#cfe2f5 !important;
+  border:1px solid rgba(104,146,196,.40) !important;
+  border-radius:8px !important;
+  box-shadow:none !important;
+}
+
+/* 首页顶部入口：统一使用金属面板底盘，文字见上方白色规则 */
+/* 首页羁绊条目：银色底盘黑字 */
+#view-players #bondRow .bond-chip{
+  background:linear-gradient(180deg,#eef4ff,#c4d3e6) !important;
+  background-image:linear-gradient(180deg,#eef4ff,#c4d3e6) !important;
+  color:#05070c !important;
+  border-color:rgba(5,7,12,.25) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+#view-players #bondRow .bond-chip *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+/* 一键最强：金色底盘黑字 */
+#view-players .court-actions #autoStart{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;
+  border:1px solid #05070c !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+#view-players .court-actions #autoStart *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+
+/* 合成失败保护弹窗：统一圆润矩形，修正文字与按钮配色 */
+#fuseProtectOverlay .fuse-protect-sheet{
+  background:linear-gradient(180deg,#0d2038,#091528) !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  border-radius:16px !important;
+  box-shadow:none !important;
+  color:#eef4ff !important;
+}
+#fuseProtectOverlay h3{color:#ff6a7a !important}
+#fuseProtectOverlay .fp-sub{color:#cfe2f5 !important}
+#fuseProtectOverlay .fp-count{
+  background:#0a1729 !important;
+  color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.35) !important;
+  border-radius:10px !important;
+  box-shadow:none !important;
+}
+#fuseProtectOverlay .fp-count b{color:#f2c95d !important}
+#fuseProtectOverlay .fp-tip{color:#8fa6c2 !important}
+#fuseProtectOverlay #fpUseProtect,
+#fuseProtectOverlay #fpUseAd,
+#fuseProtectOverlay #fpGiveUp{
+  border-radius:12px !important;
+  min-height:44px !important;
+  font-size:13px !important;
+  box-shadow:none !important;
+}
+#fuseProtectOverlay #fpUseProtect{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;
+  border:1px solid #05070c !important;
+}
+#fuseProtectOverlay #fpUseAd{
+  background:linear-gradient(180deg,#2f7fc4,#17508a) !important;
+  color:#eef6ff !important;
+  border:1px solid rgba(120,180,240,.48) !important;
+}
+#fuseProtectOverlay #fpGiveUp{
+  background:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  color:#05070c !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+}
+#fuseProtectOverlay #fpUseProtect,
+#fuseProtectOverlay #fpUseProtect *{color:#05070c !important;-webkit-text-fill-color:#05070c !important}
+#fuseProtectOverlay #fpUseAd,
+#fuseProtectOverlay #fpUseAd *{color:#eef6ff !important;-webkit-text-fill-color:#eef6ff !important}
+#fuseProtectOverlay #fpGiveUp,
+#fuseProtectOverlay #fpGiveUp *{color:#05070c !important;-webkit-text-fill-color:#05070c !important}
+
+/* 战斗页两个入口：圆润矩形 */
+#view-raid .raid-pk-stack .match-cta{
+  border-radius:14px !important;
+}
+
+/* 图鉴分批加载按钮 */
+#albumGrid .album-more{
+  grid-column:1 / -1;
+  width:100%;
+  min-height:44px;
+  margin:6px 0 2px;
+  border-radius:10px !important;
+  background:#0b1c32 !important;
+  color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  font-size:13px;
+  font-weight:900;
+  box-shadow:none !important;
+  cursor:pointer;
+}
+
+/* 背包恢复按钮：与关闭按钮同外形 */
+#bagRestoreBtn{border-radius:10px !important}
+
+/* 卡片管理页顶部：胶囊改为圆润矩形 */
+#view-forge .forge-tabs .tab,
+#view-forge #fusePosFilters button,
+#view-forge .collect-filters button,
+#view-forge .collect-filters button[data-ao]{
+  border-radius:14px !important;
+}
+
+/* 兑换页顶部返回按钮：金底黑字 */
+#view-forge .ex-back-btn{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border:1px solid rgba(5,7,12,.30) !important;
+  border-radius:10px !important;
+  padding:6px 12px !important;
+  font-weight:900 !important;
+  box-shadow:none !important;
+}
+#view-forge .ex-back-btn *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+/* 兑换目标/材料使用完整卡面展示 */
+.atlas-ex .recipe-target .pcard,
+.atlas-ex .mini-wrap .pcard,
+.forge-row .recipe-target .pcard,
+.forge-row .mini-wrap .pcard{
+  width:100% !important;
+  height:auto !important;
+  max-width:none !important;
+  margin:0 !important;
+  aspect-ratio:3 / 4.2 !important;
+}
+
+/* 兑换目标筛选：7 个按钮一行排满 */
+#view-forge #exGradeBar{
+  flex-wrap:nowrap !important;
+  gap:4px !important;
+  padding:8px 6px !important;
+}
+#view-forge #exGradeBar button{
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  padding:6px 2px !important;
+  font-size:11px !important;
+  white-space:nowrap !important;
+  border-radius:10px !important;
+}
+
+/* ============================================================
+   新手教程
+   ============================================================ */
+.tut-screen{
+  position:fixed;inset:0;z-index:3000;pointer-events:auto;
+}
+.tut-screen[hidden]{display:none !important}
+.tut-screen.center-mode{background:rgba(2,6,14,.78)}
+.tut-spot{
+  position:absolute;display:none;pointer-events:none;
+  border:2px solid #f2c95d;border-radius:16px;
+  box-shadow:0 0 0 9999px rgba(2,6,14,.76),0 0 24px rgba(242,201,93,.55);
+  transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease;
+}
+.tut-card{
+  position:absolute;box-sizing:border-box;
+  background:linear-gradient(180deg,#0d2038,#081324);
+  border:1px solid rgba(104,146,196,.42);
+  border-radius:16px;padding:14px 16px;
+  box-shadow:0 18px 44px rgba(0,0,0,.62);
+  color:var(--text);
+}
+.tut-card.center{
+  left:50% !important;top:50% !important;
+  transform:translate(-50%,-50%);
+}
+.tut-step{
+  margin:0 0 6px;font-size:11px;font-weight:900;
+  letter-spacing:.08em;color:var(--gold) !important;
+}
+.tut-card h3{
+  margin:0 0 6px;font-size:16px;font-weight:900;
+  color:#ffffff !important;
+}
+.tut-card p{
+  margin:0 0 14px;font-size:13px;line-height:1.65;
+  color:#cfe2f5 !important;
+}
+.tut-actions{display:flex;gap:8px}
+.tut-actions button{
+  flex:1;min-height:40px;border-radius:10px;
+  font-size:14px;font-weight:900;cursor:pointer;
+  box-shadow:none !important;
+}
+.tut-actions .tut-skip{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.4) !important;
+}
+.tut-actions .tut-next{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;border:1px solid #05070c !important;
+}
+
+/* ============================================================
+   对战文字直播
+   ============================================================ */
+#battleOverlay .live-feed{
+  background:#081324 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.32) !important;
+  border-radius:14px !important;box-shadow:none !important;
+}
+#battleOverlay .live-feed .lf-head{
+  background:#0b1c32 !important;color:#eef4ff !important;
+  border-bottom:1px solid rgba(104,146,196,.28) !important;
+}
+#battleOverlay .live-feed .lf-title{color:#f2c95d !important}
+#battleOverlay .live-feed .lf-btn{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  border-radius:8px !important;box-shadow:none !important;
+}
+#battleOverlay .live-feed .lf-list{background:#071120 !important}
+#battleOverlay .live-feed .lf-row{
+  background:#0a1729 !important;color:#eef4ff !important;
+  border-bottom:1px solid rgba(104,146,196,.16) !important;
+}
+#battleOverlay .live-feed .lf-row.me{border-left-color:#58bfff !important}
+#battleOverlay .live-feed .lf-row.opp{border-left-color:#ff5a7a !important}
+#battleOverlay .live-feed .lf-row.neutral{border-left-color:#3a648e !important}
+#battleOverlay .live-feed .lf-row.final{
+  background:#12243c !important;border-top:1px solid rgba(242,201,93,.35) !important;
+}
+#battleOverlay .live-feed .lf-clock{color:#8fa6c2 !important}
+#battleOverlay .live-feed .lf-team{color:#7cc4ff !important}
+#battleOverlay .live-feed .lf-row.opp .lf-team{color:#ff8a96 !important}
+#battleOverlay .live-feed .lf-row.neutral .lf-team{color:#8fa6c2 !important}
+#battleOverlay .live-feed .lf-text{color:#eef4ff !important}
+#battleOverlay .live-feed .lf-score{color:#f2c95d !important}
+#battleOverlay .live-feed .lf-avatar{
+  background:#0b1c32 !important;border:1px solid rgba(104,146,196,.35) !important;
+  border-radius:8px !important;
+}
+#battleOverlay .live-feed .lf-avatar.me{border-color:#58bfff !important}
+#battleOverlay .live-feed .lf-avatar.opp{border-color:#ff5a7a !important}
+#battleOverlay .live-feed .lf-avatar.neutral{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+}
+#battleOverlay .live-feed .lf-foot{
+  background:#0b1c32 !important;color:#7cc4ff !important;
+  border-top:1px solid rgba(104,146,196,.24) !important;
+}
+#battleOverlay .live-feed .lf-row.final .lf-text,
+#battleOverlay .live-feed .lf-row.final .lf-clock,
+#battleOverlay .live-feed .lf-row.final .lf-team{
+  color:#ffffff !important;
+}
+#battleOverlay .live-feed .lf-row.final .lf-score{color:#f2c95d !important}
+/* 顶部大比分改为白色 */
+#battleOverlay .battle-sheet .live-score,
+#battleOverlay .battle-sheet .live-score.cinema{
+  color:#ffffff !important;
+  text-shadow:none !important;
+}
+
+/* ============================================================
+   选秀对决
+   ============================================================ */
+#draftScreen.draft-screen{background:rgba(2,6,14,.86) !important}
+#draftScreen .draft-shell{
+  background:linear-gradient(180deg,#0c1c32,#050b16) !important;
+  border:1px solid rgba(104,146,196,.40) !important;
+  border-radius:18px !important;
+  box-shadow:0 22px 55px rgba(0,0,0,.62) !important;
+  color:#eef4ff !important;
+}
+#draftScreen .draft-head{
+  background:#081324 !important;color:#eef4ff !important;
+  border-bottom:1px solid rgba(104,146,196,.28) !important;
+  border-radius:18px 18px 0 0 !important;
+}
+#draftScreen .draft-head-main b{color:#ffffff !important}
+#draftScreen .draft-head-main small{color:#f2c95d !important}
+#draftScreen .draft-x{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.42) !important;
+  border-radius:10px !important;box-shadow:none !important;
+}
+#draftScreen .draft-intro-kicker{color:#8fa6c2 !important}
+#draftScreen .draft-intro h3{color:#ffffff !important}
+#draftScreen .draft-intro-lead{color:#9fc0e0 !important}
+#draftScreen .draft-rule-list span{
+  background:#0a1729 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.28) !important;
+  border-radius:10px !important;box-shadow:none !important;
+}
+#draftScreen .draft-main-btn{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;
+  border:1px solid #05070c !important;
+  border-radius:12px !important;box-shadow:none !important;
+}
+#draftScreen .draft-ad-btn{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  border-radius:12px !important;box-shadow:none !important;
+}
+#draftScreen .draft-adbar>button{
+  background:linear-gradient(180deg,#2f7fc4,#17508a) !important;
+  background-image:linear-gradient(180deg,#2f7fc4,#17508a) !important;
+  color:#eef6ff !important;
+  border:1px solid rgba(120,180,240,.48) !important;
+  border-radius:12px !important;box-shadow:none !important;
+}
+#draftScreen .draft-tip{color:#8fa6c2 !important}
+#draftScreen .draft-score{
+  background:#0a1729 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:12px !important;box-shadow:none !important;
+}
+#draftScreen .draft-score b{color:#f2c95d !important}
+#draftScreen .draft-aim-title{color:#ffffff !important}
+#draftScreen .draft-track{
+  background:repeating-linear-gradient(90deg,#0a1524 0 10%,#0d1c30 10% 20%) !important;
+  border:2px solid rgba(104,146,196,.55) !important;
+  border-radius:10px !important;box-shadow:none !important;
+}
+#draftScreen .draft-zone.valid{
+  background:rgba(88,191,255,.22) !important;
+  border-left:2px solid #58bfff !important;border-right:2px solid #58bfff !important;
+}
+#draftScreen .draft-zone.perfect{
+  background:#f2c95d !important;
+  border-left:2px solid #05070c !important;border-right:2px solid #05070c !important;
+  box-shadow:0 0 12px rgba(242,201,93,.65) !important;
+}
+#draftScreen .draft-pointer{background:#ff5a7a !important;box-shadow:0 0 0 1px #05070c !important}
+#draftScreen .draft-pointer:after{border-top-color:#ff5a7a !important}
+#draftScreen .draft-zone-labels{color:#8fa6c2 !important}
+#draftScreen .draft-zone-labels span:nth-child(2){color:#f2c95d !important}
+#draftScreen .draft-odds{color:#9fc0e0 !important}
+#draftScreen .draft-picked-lab{color:#8fa6c2 !important}
+#draftScreen .draft-chip{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.34) !important;
+  border-radius:8px !important;
+}
+#draftScreen .draft-chip i{color:#f2c95d !important}
+#draftScreen .draft-chip.empty{color:#5b7392 !important}
+#draftScreen .draft-pick-head{color:#eef4ff !important}
+#draftScreen .draft-pick-head small{color:#8fa6c2 !important}
+#draftScreen .draft-result,
+#draftScreen .draft-ready,
+#draftScreen .draft-final{
+  background:#0a1729 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:14px !important;box-shadow:none !important;
+}
+#draftScreen .draft-result-kicker{color:#f2c95d !important}
+#draftScreen .draft-result b,
+#draftScreen .draft-ready>b,
+#draftScreen .draft-final>b{color:#ffffff !important}
+#draftScreen .draft-result p,
+#draftScreen .draft-result small,
+#draftScreen .draft-ready p,
+#draftScreen .draft-final p{color:#9fc0e0 !important}
+#draftScreen .draft-result-bar{background:#0b1c32 !important}
+#draftScreen .draft-power-row span{color:#dbe7f5 !important}
+#draftScreen .draft-power-row b{color:#f2c95d !important}
+#draftScreen .draft-picked{border-top-color:rgba(104,146,196,.25) !important}
+#draftScreen .draft-win-reward{
+  background:#0a1729 !important;
+  border:1px solid rgba(104,146,196,.30) !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+#draftScreen .draft-win-reward *{color:#dbe7f5 !important}
+#draftScreen .draft-win-reward b{color:#f2c95d !important}
+#draftScreen .draft-final.win{border-color:rgba(242,201,93,.55) !important}
+#draftScreen .draft-final.lose{border-color:rgba(255,90,122,.55) !important}
+
+/* ============================================================
+   收集页改版：顺序 / 五栏银色 / 筛选暗底金选中 / 一排三卡
+   ============================================================ */
+
+/* 顶部五栏：统一银色底盘黑字，选中金底黑字 */
+#view-forge .forge-tabs .tab,
+#view-forge .forge-tabs .tab[data-merge="fuse"],
+#view-forge .forge-tabs .tab[data-merge="collect"],
+#view-forge .forge-tabs .tab[data-merge="break"],
+#view-forge .forge-tabs .tab[data-merge="exchange"],
+#view-forge .forge-tabs .tab[data-merge="star"]{
+  background:linear-gradient(180deg,#eef4ff,#b9c9dd) !important;
+  background-image:linear-gradient(180deg,#eef4ff,#b9c9dd) !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+  filter:none !important;
+  box-shadow:none !important;
+}
+#view-forge .forge-tabs .tab.on{
+  /* 选中仍保持银色底盘黑字，用金色描边标识当前页签 */
+  background:linear-gradient(180deg,#f7fbff,#cbd8e8) !important;
+  background-image:linear-gradient(180deg,#f7fbff,#cbd8e8) !important;
+  border:2px solid #f2c95d !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+#view-forge .forge-tabs .tab *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+
+/* 收集面板：进度 → 稀有度 → 位置 → 是否拥有 */
+#view-forge .collect-toolbar,
+#view-forge .collect-filter-stack{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  margin:0 0 10px !important;
+}
+#view-forge .collect-grade-filters{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:6px !important;
+}
+#view-forge #albumPosFilters{
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  gap:6px !important;
+  flex-wrap:nowrap !important;
+}
+#view-forge #collectFilters{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:6px !important;
+}
+
+/* 筛选按钮统一：深色底盘白字 */
+#view-forge #collectGradeFilters button,
+#view-forge #albumPosFilters button,
+#view-forge #collectFilters button,
+#view-forge #collectFilters button[data-ao]{
+  background:#0b1c32 !important;
+  background-image:none !important;
+  color:#eef4ff !important;
+  -webkit-text-fill-color:#eef4ff !important;
+  border:1px solid rgba(104,146,196,.38) !important;
+  border-radius:12px !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  filter:none !important;
+  font-weight:900 !important;
+  min-height:36px !important;
+  padding:6px 4px !important;
+}
+#view-forge #collectGradeFilters button .ag-n{
+  color:inherit !important;
+  -webkit-text-fill-color:inherit !important;
+  opacity:.82 !important;
+  margin-left:5px !important;
+  font-size:11px !important;
+}
+
+/* 选中：金色底盘黑字 */
+#view-forge #collectGradeFilters button.on,
+#view-forge #albumPosFilters button.on,
+#view-forge #collectFilters button.on,
+#view-forge #collectFilters button[data-ao].on{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border-color:rgba(5,7,12,.38) !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+#view-forge #collectGradeFilters button.on .ag-n{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  opacity:.82 !important;
+}
+
+/* 图鉴：一排三张（参考首页替补） */
+#albumGrid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:12px 8px !important;
+}
+#albumGrid .album-card{
+  width:100% !important;
+  min-height:0 !important;
+}
+@media (max-width:340px){
+  #albumGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+
+/* 分解/特训/合成材料库：一排三张 */
+#mergeGrid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:26px 8px !important;
+  width:calc(100% - 8px) !important;
+}
+#mergeGrid .pcard.ncf-host{min-height:0 !important}
+/* 分解/合成材料卡：重复数量徽章放卡片底部外侧居中，行距已预留 */
+#mergeGrid .dup-badge{
+  bottom:-19px !important;
+  top:auto !important;
+  left:50% !important;
+  right:auto !important;
+  transform:translateX(-50%) !important;
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+  font-size:11px !important;
+  padding:2px 7px !important;
+  z-index:7 !important;
+}
+
+/* 战斗页：出击按钮统一金色底盘黑字，已不需要表情图标 */
+#view-raid .raid-go #stageToggle,
+#view-raid .raid-go #draftToggle,
+#view-raid .raid-pk-stack .match-cta{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border:1px solid rgba(5,7,12,.35) !important;
+  box-shadow:none !important;
+}
+#view-raid .raid-go #stageToggle *,
+#view-raid .raid-go #draftToggle *,
+#view-raid .raid-pk-stack .match-cta *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+#view-raid .raid-go .pk-ico{display:none !important}
+
+/* 选秀对决：银色底盘黑字（关卡挑战保持金色） */
+#view-raid .raid-go #draftToggle{
+  background:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  background-image:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+}
+#view-raid .raid-go #draftToggle *{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+}
+
+/* ============================================================
+   球星卡放大版：左侧球星卡 + 右侧详细能力值
+   ============================================================ */
+#detailOverlay .sheet{
+  display:grid !important;
+  grid-template-columns:minmax(0,46%) minmax(0,54%) !important;
+  grid-template-areas:"art info" "art bars" "close close" !important;
+  grid-template-rows:auto 1fr auto !important;
+  gap:8px 12px !important;
+  align-items:start !important;
+  text-align:left !important;
+  width:min(460px,96vw) !important;
+  max-height:min(86dvh,680px) !important;
+  overflow:auto !important;
+  padding:12px !important;
+}
+#detailOverlay #dArt{
+  grid-area:art !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  aspect-ratio:3 / 4.2 !important;
+  align-self:start !important;
+}
+#detailOverlay #dInfo{
+  grid-area:info !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+#detailOverlay #dInfo .d-acq{
+  margin:0 !important;
+  font-size:11px !important;
+  line-height:1.45 !important;
+  color:#9fb3cc !important;
+  word-break:break-word !important;
+}
+#detailOverlay #dInfo .d-dup{
+  display:inline-block !important;
+  margin-top:4px !important;
+  font-size:10px !important;
+}
+#detailOverlay #dBars{
+  grid-area:bars !important;
+  display:grid !important;
+  gap:6px !important;
+  align-content:start !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+#detailOverlay #dBars .detail-stats-title{
+  font-size:12px !important;
+  font-weight:900 !important;
+  color:#f2c95d !important;
+  letter-spacing:.5px !important;
+  margin:2px 0 0 !important;
+}
+#detailOverlay #dBars .detail-badge{
+  justify-self:start !important;
+  margin:0 0 2px !important;
+  padding:4px 8px !important;
+  font-size:10px !important;
+  max-width:100% !important;
+}
+#detailOverlay #dBars .bar-row{
+  display:grid !important;
+  grid-template-columns:36px minmax(0,1fr) 28px !important;
+  gap:6px !important;
+  align-items:center !important;
+  font-size:11px !important;
+  color:#9fb3cc !important;
+}
+#detailOverlay #dBars .bar-row > span{
+  color:#9fb3cc !important;
+  font-weight:800 !important;
+}
+#detailOverlay #dBars .bar{
+  height:5px !important;
+  background:#0a1729 !important;
+  border-radius:99px !important;
+  overflow:hidden !important;
+}
+#detailOverlay #dBars .bar i{
+  background:linear-gradient(90deg,#58bfff,#f2c95d) !important;
+}
+#detailOverlay #dBars .attr-n{
+  color:#ffffff !important;
+  font-size:12px !important;
+  text-align:right !important;
+}
+#detailOverlay #dClose{
+  grid-area:close !important;
+  width:100% !important;
+  margin-top:8px !important;
+}
+#detailOverlay #dName,
+#detailOverlay #dStars,
+#detailOverlay #dSub{display:none !important;}
+
+/* 放大版：纵向布局，卡片与关闭按钮之间留出间隔，避免遮挡 */
+#detailOverlay .sheet{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:22px !important;
+  text-align:left !important;
+  width:min(460px,96vw) !important;
+  max-height:min(86dvh,680px) !important;
+  overflow:auto !important;
+  padding:14px 14px 22px !important;
+}
+#detailOverlay .detail-main{
+  display:flex !important;
+  gap:12px !important;
+  align-items:flex-start !important;
+  width:100% !important;
+}
+#detailOverlay #dArt{
+  flex:0 0 46% !important;
+  width:46% !important;
+  max-width:46% !important;
+  aspect-ratio:auto !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  align-self:flex-start !important;
+}
+#detailOverlay #dArt .uc-card,
+#detailOverlay #dArt .pcard{
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+}
+#detailOverlay .detail-side{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:6px !important;
+}
+#detailOverlay #dInfo{
+  width:100% !important;
+  margin:0 !important;
+}
+#detailOverlay #dBars{
+  width:100% !important;
+  margin:0 !important;
+}
+#detailOverlay #dClose{
+  width:100% !important;
+  margin:0 !important;
+  flex:none !important;
+  position:relative !important;
+  z-index:9 !important;
+}
+
+/* ============================================================
+   卡片选中框改为内嵌，避免被滚动容器/圆角裁切
+   ============================================================ */
+.pcard.selected{
+  outline:0 !important;
+  outline-offset:0 !important;
+  box-shadow:inset 0 0 0 2px var(--red) !important;
+}
+.scout-grid .pick.on{
+  outline:0 !important;
+  outline-offset:0 !important;
+  box-shadow:inset 0 0 0 3px var(--gold) !important;
+}
+#view-forge .mat-lib.as-sheet #mergeGrid .pcard.selected{
+  outline:0 !important;
+  outline-offset:0 !important;
+  box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 0 7px rgba(242,201,93,.16) !important;
+  transform:none !important;
+}
+#corePickGrid .pick.ncf-pick.on{
+  outline:0 !important;
+  box-shadow:inset 0 0 0 2px var(--red) !important;
+}
+.duel-face-card.uc-host.on{
+  outline:0 !important;
+  box-shadow:inset 0 0 0 2px #ffe08a !important;
+}
+.pcard.swap-on{
+  outline:0 !important;
+  box-shadow:inset 0 0 0 2px var(--red) !important;
+}
+.p-slot.active,
+.p-slot.drop-on,
+.p-slot.swap-hint,
+.mat-slot.active-slot{
+  outline-offset:-3px !important;
+}
+
+/* ============================================================
+   每日签到：7 天两排展示 + 状态色
+   ============================================================ */
+#checkinScreen .check-days{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  overflow:visible !important;
+  padding-bottom:0 !important;
+  margin-bottom:14px !important;
+  grid-template-columns:none !important;
+}
+#checkinScreen .check-days .check-row{
+  display:grid !important;
+  gap:6px !important;
+}
+#checkinScreen .check-days .check-row-4{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+#checkinScreen .check-days .check-row-3{
+  display:flex !important;
+  justify-content:center !important;
+  gap:6px !important;
+}
+#checkinScreen .check-days .check-row-3 .check-day{
+  width:calc((100% - 18px) / 4) !important;
+}
+#checkinScreen .check-days .check-day{
+  flex:none !important;
+  width:auto !important;
+  height:104px !important;
+  min-height:104px !important;
+  max-height:104px !important;
+  padding:8px 4px 7px !important;
+  border-radius:12px !important;
+  gap:5px !important;
+  justify-content:flex-start !important;
+  overflow:hidden !important;
+}
+#checkinScreen .check-days .check-day b{
+  font-size:17px !important;
+  line-height:1 !important;
+}
+#checkinScreen .check-days .check-day .prize{
+  font-size:10px !important;
+  line-height:1.3 !important;
+  min-height:0 !important;
+  padding:0 1px !important;
+}
+#checkinScreen .check-days .check-day .cr-line{
+  display:block !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+
+/* 已领取：银色底盘黑字 */
+#checkinScreen .check-days .check-day.done{
+  background:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  background-image:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+  color:#05070c !important;
+  box-shadow:none !important;
+}
+/* 当日可领：金色底盘黑字 */
+#checkinScreen .check-days .check-day.today{
+  background:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  background-image:linear-gradient(180deg,#ffd66b,#de9c21) !important;
+  border:1px solid rgba(5,7,12,.38) !important;
+  color:#05070c !important;
+  box-shadow:none !important;
+}
+/* 当日已领：灰色底盘黑字 */
+#checkinScreen .check-days .check-day.today-done{
+  /* 当日已领也统一为“已领取”的银色底盘，避免和前几日不一致 */
+  background:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  background-image:linear-gradient(180deg,#f2f7ff,#c4d3e6) !important;
+  border:1px solid rgba(5,7,12,.28) !important;
+  color:#05070c !important;
+  box-shadow:none !important;
+}
+#checkinScreen .check-days .check-day.done b,
+#checkinScreen .check-days .check-day.done .prize,
+#checkinScreen .check-days .check-day.today b,
+#checkinScreen .check-days .check-day.today .prize,
+#checkinScreen .check-days .check-day.today-done b,
+#checkinScreen .check-days .check-day.today-done .prize{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  opacity:1 !important;
+}
+#checkinScreen .check-days .check-day.done .cr-line,
+#checkinScreen .check-days .check-day.today .cr-line,
+#checkinScreen .check-days .check-day.today-done .cr-line{
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  opacity:.85 !important;
+}
+/* 未到的日期保持现有深色样式 */
+#checkinScreen .check-days .check-day:not(.done):not(.today):not(.today-done){
+  background:var(--card-2) !important;
+  border:2px solid var(--edge) !important;
+  color:var(--ink) !important;
+}
+#checkinScreen .check-days .check-day:not(.done):not(.today):not(.today-done) b{
+  color:var(--ink) !important;
+}
+#checkinScreen .check-days .check-day:not(.done):not(.today):not(.today-done) .prize{
+  color:var(--muted) !important;
+}
+
+/* 领取按钮：可领时显示“签到领取”，已领后保留按钮并置灰显示“今日已领” */
+#checkinScreen #checkinClaim{
+  border-radius:12px !important;
+  min-height:46px !important;
+  font-weight:900 !important;
+}
+#checkinScreen #checkinClaim[disabled]{
+  background:linear-gradient(180deg,#b9c3cf,#7f8b9a) !important;
+  background-image:linear-gradient(180deg,#b9c3cf,#7f8b9a) !important;
+  color:#05070c !important;
+  -webkit-text-fill-color:#05070c !important;
+  border:1px solid rgba(5,7,12,.30) !important;
+  opacity:1 !important;
+  box-shadow:none !important;
+}
+
+/* ============================================================
+   球员卡选中态：内嵌黄色描边
+   outline 绘制在卡片内容之上，负 offset 保证不被容器裁切
+   ============================================================ */
+.pcard.selected,
+.scout-grid .pick.on,
+#view-forge .mat-lib.as-sheet #mergeGrid .pcard.selected,
+#corePickGrid .pick.ncf-pick.on,
+.duel-face-card.uc-host.on,
+.pcard.swap-on{
+  /* 选中框紧贴卡面直角边缘，不再使用圆角（卡面素材自带方形边角） */
+  outline:3px solid var(--gold) !important;
+  outline-offset:3px !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  transform:none !important;
+  z-index:5;
+}
+/* 给选中外框留出空间，避免被滚动容器/网格边缘裁切 */
+#view-forge .mat-lib.as-sheet #mergeGrid{
+  padding:6px 6px 10px !important;
+  gap:26px 12px !important;
+}
+/* 今日球探：加大卡片间距，保证选中外框不与相邻卡重叠 */
+.scout-grid{
+  gap:14px 10px !important;
+  padding:6px 4px !important;
+}
+.scout-grid .pick{
+  width:calc(33.333% - 9px) !important;
+}
+
+/* ============================================================
+   征战联盟（赛季模式）—— season-ui.js
+   结构仿 .draft-screen（fixed 全屏浮层），主题沿用现有深蓝
+   ============================================================ */
+.season-screen{
+  position:fixed;inset:0;z-index:46;display:none;place-items:center;
+  padding:10px;background:rgba(2,6,14,.88);overflow:auto;
+}
+.season-screen[hidden]{display:none !important}
+.season-screen.show,.season-screen:not([hidden]){display:grid}
+.season-shell{
+  width:min(460px,100%);max-height:96dvh;overflow:auto;
+  background:linear-gradient(180deg,#0c1c32,#050b16) !important;
+  border:1px solid rgba(104,146,196,.40) !important;
+  border-radius:18px !important;
+  box-shadow:0 22px 55px rgba(0,0,0,.62) !important;
+  color:#eef4ff !important;
+}
+.season-head{
+  position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:12px 14px;background:#081324 !important;color:#eef4ff !important;
+  border-bottom:1px solid rgba(104,146,196,.28) !important;border-radius:18px 18px 0 0 !important;
+}
+.season-head-main b{display:block;font-size:18px;font-weight:900;letter-spacing:.06em}
+.season-head-main small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#f2c95d}
+/* 关闭按钮：沿用 draftScreen 深色样式，避免白块 */
+.season-screen .draft-x{
+  background:#0b1c32 !important;color:#dbe7f5 !important;
+  border:1px solid rgba(104,146,196,.42) !important;
+  border-radius:10px !important;box-shadow:none !important;
+}
+.season-screen .draft-x:hover{border-color:#f2c95d !important;color:#ffe08a !important}
+.season-body{padding:12px 12px calc(18px + env(safe-area-inset-bottom,0px))}
+
+.season-intro{margin-bottom:10px}
+.season-lead{margin:2px 0;font-size:12px;font-weight:700;color:#cfe2f5;line-height:1.5}
+.season-lead b{color:#f2c95d}
+.season-tip{margin:6px 0 0;font-size:10.5px;color:#9fb3cc;line-height:1.5}
+
+.season-team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.season-team{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:8px 9px;border-radius:10px;cursor:pointer;text-align:left;
+  background:#0b1c32 !important;border:1px solid rgba(104,146,196,.34) !important;
+  color:#eef4ff !important;transition:border-color .15s, transform .12s;
+}
+.season-team:hover{border-color:#f2c95d !important;transform:translateY(-1px)}
+.st-abbr{font-size:9px;font-weight:900;letter-spacing:.12em;color:#9fb3cc}
+.st-name{font-size:13px;font-weight:900;color:#fff}
+.st-star{font-size:10px;color:#f2c95d;font-weight:800}
+.st-avg{font-size:9px;color:#9fb3cc}
+
+.season-summary{
+  margin-bottom:10px;padding:10px 12px;border-radius:12px;
+  background:#0b1c32 !important;border:1px solid rgba(104,146,196,.34) !important;
+}
+.ss-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ss-row b{font-size:15px;font-weight:900;color:#fff}
+.ss-row span{font-size:13px;font-weight:900;color:#f2c95d}
+.ss-progress{height:7px;margin-top:8px;border-radius:99px;background:#0a1729;border:1px solid rgba(104,146,196,.32);overflow:hidden}
+.ss-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#58bfff,#f2c95d)}
+.ss-meta{margin-top:5px;font-size:10px;color:#9fb3cc}
+.ss-next{margin-top:6px;font-size:11px;font-weight:800;color:#cfe2f5}
+
+.season-actions{display:flex;gap:8px;margin:10px 0}
+.season-btn{
+  flex:1;min-height:44px;padding:10px 8px;border-radius:10px;cursor:pointer;
+  font-size:13px;font-weight:900;letter-spacing:.04em;
+  background:#0b1c32 !important;color:#eef4ff !important;
+  border:1px solid rgba(104,146,196,.40) !important;
+}
+.season-btn.gold{background:var(--gold,#f2c95d) !important;color:#05070c !important;border-color:#05070c !important}
+.season-btn:disabled{opacity:.45;cursor:default}
+.season-btn.gold:disabled{opacity:.55}
+
+.season-progress{margin:6px 0 10px}
+.sp-bar{height:9px;border-radius:99px;background:#0a1729;border:1px solid rgba(104,146,196,.32);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#58bfff,#f2c95d);transition:width .2s}
+.sp-text{margin-top:4px;font-size:10px;color:#9fb3cc;text-align:center}
+
+.season-sec-title{margin:12px 0 6px;font-size:12px;font-weight:900;color:#f2c95d;letter-spacing:.08em}
+.season-standings{display:flex;flex-direction:column;gap:4px}
+.standing-row{
+  display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;
+  background:#0b1c32 !important;border:1px solid rgba(104,146,196,.22) !important;font-size:11px;
+}
+.standing-row.user{border-color:#f2c95d !important;background:rgba(242,201,93,.10) !important}
+.standing-row .srk{width:20px;font-weight:900;color:#9fb3cc}
+.standing-row .snm{flex:1;font-weight:800;color:#eef4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.standing-row .srec{font-weight:900;color:#fff}
+.standing-row .sdiff{width:44px;text-align:right;color:#9fb3cc}
+
+.season-results{display:flex;flex-direction:column;gap:4px}
+.result-row{display:flex;gap:8px;align-items:center;padding:5px 9px;border-radius:8px;font-size:10.5px;background:#0b1c32 !important;border:1px solid rgba(104,146,196,.18) !important;color:#cfe2f5}
+.rday{color:#9fb3cc;flex:none}
+.rteams{font-weight:700}
+
+.season-empty{padding:14px;text-align:center;font-size:11px;color:#9fb3cc}
+
+/* 季后赛对阵 */
+.season-bracket{display:flex;flex-direction:column;gap:12px}
+.po-round{padding:10px;border-radius:12px;background:#0b1c32 !important;border:1px solid rgba(104,146,196,.28) !important}
+/* 当前轮不再加金色外框，只保留用户自己系列赛的金色边框 */
+.po-round.cur{border-color:rgba(104,146,196,.28) !important}
+.po-round-name{margin-bottom:8px;font-size:12px;font-weight:900;color:#f2c95d;letter-spacing:.06em}
+.po-series{padding:8px;border-radius:10px;background:#081324 !important;border:1px solid rgba(104,146,196,.22) !important;margin-bottom:8px}
+.po-series.mine{border-color:#f2c95d !important}
+.po-series.done{opacity:.82}
+.ps-teams{display:flex;flex-direction:column;gap:3px}
+.ps-team{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#cfe2f5}
+.ps-team span{font-size:13px;font-weight:900;color:#fff}
+.ps-team.win b{color:#ffe08a}
+.ps-meta{margin-top:5px;font-size:9.5px;color:#9fb3cc;line-height:1.5}
+.ps-meta small{font-size:9px;color:#7d93ad}
+.ps-play{display:block;margin:7px auto 0}
+.ps-auto{margin-top:5px;font-size:9.5px;color:#7d93ad;text-align:center}
+.po-champ{
+  margin-top:4px;padding:14px;border-radius:12px;text-align:center;
+  font-size:16px;font-weight:900;color:#ffe08a;
+  background:linear-gradient(180deg,rgba(242,201,93,.16),rgba(242,201,93,.04)) !important;
+  border:1.5px solid #f2c95d !important;
+}
+
+/* ---- 球星卡包：开包动画 ---- */
+.scout-aura{position:relative}
+.scout-pack-stage{
+  position:absolute;top:-8px;right:-8px;bottom:-8px;left:-8px;z-index:6;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  border-radius:16px;
+  background:radial-gradient(circle at 50% 45%,rgba(242,201,93,.12),rgba(4,8,18,.78) 72%);
+}
+.scout-screen .scout-hero{position:relative}
+.scout-screen.pack-pending .scout-hero>h2{display:none}
+.scout-screen.pack-pending .scout-pack-stage{display:flex;top:0;background:transparent!important}
+.scout-screen.pack-pending .scout-grid{visibility:hidden}
+.scout-screen.pack-pending .scout-actions{visibility:hidden}
+/* 开包阶段隐藏滚动条，卡包在底盘内容区居中 */
+.scout-screen.pack-pending .scout-aura{overflow:hidden}
+.scout-screen .scout-pack-stage{top:49px;right:-8px;bottom:-8px;left:-8px}
+.scout-pack-img{
+  width:148px;cursor:pointer;user-select:none;-webkit-user-select:none;
+  filter:drop-shadow(0 14px 34px rgba(242,201,93,.38));
+  animation:packFloat 2.4s ease-in-out infinite;
+}
+/* 球星卡包：放大到约 1/3 底盘宽度并居中 */
+.scout-screen .scout-pack-img{width:33%;max-width:180px}
+/* 球员招募/补给：卡包占画面约 1/3，居中 */
+.claim-screen .claim-pack-host .scout-pack-img{width:33vw;max-width:200px}
+@keyframes packFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.scout-pack-stage.opening .scout-pack-img{animation:packShake .55s ease-in-out forwards}
+@keyframes packShake{
+  0%,100%{transform:rotate(0) scale(1)}
+  20%{transform:rotate(-9deg) scale(1.05)}
+  40%{transform:rotate(9deg) scale(1.08)}
+  60%{transform:rotate(-7deg) scale(1.11)}
+  80%{transform:rotate(7deg) scale(1.14)}
+}
+.scout-pack-stage.burst .scout-pack-img{animation:packBurst .5s ease-out forwards}
+@keyframes packBurst{0%{transform:scale(1);opacity:1}55%{transform:scale(1.5);opacity:.95}100%{transform:scale(2.2);opacity:0}}
+.scout-pack-stage.burst .scout-pack-hint{opacity:0}
+.scout-pack-hint{font-size:13px;font-weight:900;color:#ffe08a;letter-spacing:.14em;animation:packHint 1.6s ease-in-out infinite}
+@keyframes packHint{0%,100%{opacity:.5}50%{opacity:1}}
+.scout-pack-flash{
+  position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 45%,rgba(255,224,138,.85),rgba(255,224,138,0) 62%);
+}
+.scout-pack-stage.burst .scout-pack-flash{animation:packFlash .6s ease-out forwards}
+@keyframes packFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+/* 卡片逐张揭示 */
+.scout-grid.reveal .pick{animation:scoutCardReveal .5s cubic-bezier(.2,1.35,.4,1) backwards}
+.scout-grid.reveal .pick:nth-child(1){animation-delay:.05s}
+.scout-grid.reveal .pick:nth-child(2){animation-delay:.17s}
+.scout-grid.reveal .pick:nth-child(3){animation-delay:.29s}
+.scout-grid.reveal .pick:nth-child(4){animation-delay:.41s}
+.scout-grid.reveal .pick:nth-child(5){animation-delay:.53s}
+@keyframes scoutCardReveal{from{opacity:0;transform:translateY(30px) scale(.66) rotate(-5deg)}to{opacity:1;transform:none}}
+
+/* ---- 球员招募/补给：领取揭示前的卡包阶段（全屏弹窗，与领取揭示同一层） ---- */
+.claim-screen .claim-pack-host{display:flex !important;position:fixed;top:0;right:0;bottom:0;left:0;z-index:300;background:rgba(4,8,18,.96)}
+
+/* 确认弹窗：压过材料库/筛选弹窗（matLib z120），一键分解重复等确认不被遮挡 */
+#confirmOverlay{z-index:160 !important}
+
+/* ---- 直播结束后：最终比分卡（胜方绿 负方红） ---- */
+.season-final-score{display:flex;align-items:center;justify-content:space-around;padding:18px 8px}
+.season-final-score .ps-side{display:flex;flex-direction:column;align-items:center;gap:5px}
+.season-final-score .ps-side b{font-size:13px;font-weight:900;color:#fff}
+.season-final-score .ps-side .ps-score{font-size:22px;font-weight:900}
+.season-final-score .ps-score.green{color:#2ecf8f !important}
+.season-final-score .ps-score.red{color:#e0506a !important}
+.lf-list .season-final-score{flex:1}
+
+/* ---- 关卡奖励：小卡点击查看大图 ---- */
+.reward-box .stage-claim-card{cursor:pointer}
+.reward-box .stage-claim-card .pcard{width:112px !important;max-width:38vw !important}
+.stage-claim-hint{text-align:center;font-size:10.5px;color:#5a6f8a;margin:4px 0 8px}
+.stage-card-modal{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:1300;
+  background:rgba(4,8,18,.86);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.stage-card-modal .scm-inner{display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage-card-modal .scm-card{width:min(240px,72vw)}
+.stage-card-modal .scm-card .pcard{width:100% !important;max-width:none !important}
+.stage-card-modal .scm-close{
+  width:100%;border:0;border-radius:14px;padding:12px;
+  font-size:14px;font-weight:900;background:#12203a;color:#9fb3cc;cursor:pointer;
+}
+
+/* ---- 赛季进程点阵（绿=胜 红=负） ---- */
+.season-dots{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;padding:2px 2px 0}
+.sdot{aspect-ratio:1/1;border-radius:50%;background:#22344f}
+.sdot.win{background:#2ecf8f}
+.sdot.loss{background:#e0506a}
+.sdot.pending{background:#22344f;opacity:.75}
+.sdot-caption{grid-column:1/-1;text-align:center;font-size:11px;font-weight:800;color:#9fb3cc;padding-top:4px}
+
+/* ---- 总冠军弹窗 ---- */
+.champ-overlay{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:1200;
+  background:rgba(4,8,18,.84);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  animation:champFade .22s ease;
+}
+@keyframes champFade{from{opacity:0}to{opacity:1}}
+.champ-card{
+  background:linear-gradient(165deg,#17264227,#0d1526),linear-gradient(165deg,#172642,#0d1526);
+  border:1.5px solid rgba(242,201,93,.45);border-radius:18px;
+  padding:26px 22px 20px;width:min(320px,90vw);text-align:center;
+  box-shadow:0 18px 60px rgba(0,0,0,.6);
+  animation:champPop .25s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes champPop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.champ-kicker{font-size:14px;font-weight:900;color:#ffe08a;letter-spacing:.14em;margin-bottom:14px}
+.champ-card .nba-logo{width:84px !important;height:84px !important}
+.champ-name{font-size:26px;font-weight:900;color:#fff;margin-top:10px;letter-spacing:.04em}
+.champ-sub{font-size:12.5px;color:#9fb3cc;margin-top:6px}
+.champ-card .season-actions{margin-top:18px;margin-bottom:0}
+.champ-card .season-btn{width:100%}
+
+/* ============================================================
+   征战联盟 · 选阵容弹窗（两步：选首发套 → 选 4 名替补）
+   ============================================================ */
+.lp-step{margin:2px 0 8px;font-size:12px;font-weight:900;color:#f2c95d;letter-spacing:.08em}
+.lp-lineup-list{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.lp-lineup{
+  display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;cursor:pointer;
+  text-align:left;background:#0b1c32 !important;border:1.5px solid rgba(104,146,196,.34) !important;
+  color:#eef4ff !important;transition:border-color .15s;
+}
+.lp-lineup.on{border-color:#f2c95d !important;background:rgba(242,201,93,.08) !important}
+.lp-lineup b{font-size:14px;font-weight:900;color:#fff}
+.lp-lineup>span{font-size:11px;font-weight:800;color:#f2c95d}
+.lp-faces{display:flex;gap:6px;flex-wrap:wrap}
+.lp-card{width:52px;height:72px;display:block;overflow:hidden;border-radius:6px}
+.lp-card.empty{display:grid;place-items:center;background:#0a1729;color:#5a6f8a;font-size:10px;font-weight:800}
+.lp-card img{width:100%;height:100%;object-fit:cover}
+
+.lp-bench-count{margin:4px 0 8px;font-size:12px;font-weight:800;color:#cfe2f5}
+.lp-bench-count b{color:#f2c95d;font-size:14px}
+.lp-bench-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.lp-bench-card{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;cursor:pointer;
+  background:#0b1c32 !important;border:1.5px solid rgba(104,146,196,.30) !important;color:#eef4ff !important;
+  transition:border-color .12s, background .12s;
+}
+.lp-bench-card.on{border-color:#f2c95d !important;background:rgba(242,201,93,.10) !important}
+.lp-bench-face{width:56px;height:78px;display:block;overflow:hidden;border-radius:6px}
+.lp-bench-face img{width:100%;height:100%;object-fit:cover}
+.lp-bench-card b{font-size:11px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lp-bench-card span{font-size:9px;color:#9fb3cc}
+
+/* ============================================================
+   征战联盟 · 选阵容卡片化 UI（仿首页 2+3 球星卡布局）
+   ============================================================ */
+.lp-grid{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.lp-row{display:flex;gap:6px;justify-content:center}
+/* 所有卡片统一尺寸：同一 lp-grid 内每行等宽槽位（第一行 2 槽、第二行 3 槽），
+   以第二行 3 等分为基准，第一行槽位同样取 1/3 宽并整体居中，保证卡面大小一致 */
+.lp-row2 .lp-slot,.lp-row3 .lp-slot{flex:0 0 calc((100% - 12px)/3)}
+.lp-slot{position:relative;min-height:0}
+.lp-slot .pcard{width:100%!important;aspect-ratio:3/4.64!important}
+.lp-empty{
+  display:grid;place-items:center;width:100%;aspect-ratio:3/4.64;border-radius:8px;
+  background:#0b1c32;border:1.5px dashed rgba(104,146,196,.40);
+}
+.lp-empty-plus{font-size:26px;font-weight:900;color:#58bfff;line-height:1}
+.lp-lineup{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;cursor:pointer;
+  text-align:left;background:#0b1c32 !important;border:1.5px solid rgba(104,146,196,.34) !important;
+  color:#eef4ff !important;transition:border-color .15s}
+.lp-lineup.on{border-color:#f2c95d !important;background:rgba(242,201,93,.08) !important}
+.lp-lineup-head{display:flex;align-items:baseline;justify-content:space-between}
+.lp-lineup-head b{font-size:14px;font-weight:900;color:#fff}
+.lp-lineup-head span{font-size:12px;font-weight:900;color:#f2c95d}
+.lp-bond-line{font-size:10px;color:#9fb3cc;border-top:1px solid rgba(104,146,196,.18);padding-top:5px}
+
+/* 已选替补槽 */
+.lp-filled{position:relative}
+.lp-filled .pcard{width:100%!important;aspect-ratio:3/4.64!important}
+.lp-slot-x{
+  position:absolute;top:2px;right:2px;z-index:9;width:20px;height:20px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.6);background:rgba(2,6,14,.7);color:#fff;
+  font-size:13px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+
+/* 底部球员卡选择弹窗（仿提升界面） */
+.lp-picker{position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
+.lp-picker.show{display:block;pointer-events:auto}
+.lpp-mask{position:absolute;inset:0;background:rgba(2,4,8,.62)}
+.lpp-sheet{
+  position:absolute;left:0;right:0;bottom:0;max-height:82dvh;display:flex;flex-direction:column;
+  padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;
+  background:linear-gradient(180deg,#0c1c32,#050b16) !important;
+  border:1px solid rgba(104,146,196,.40) !important;border-bottom:0 !important;
+  box-shadow:0 -18px 44px rgba(0,0,0,.55) !important;color:#eef4ff !important;
+  animation:lppUp .22s ease;
+}
+@keyframes lppUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+.lpp-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.lpp-head b{font-size:15px;font-weight:900;color:#fff}
+.lpp-head span{font-size:12px;font-weight:900;color:#f2c95d}
+.lpp-filters{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.lpp-filter{
+  padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;
+  background:#0b1c32 !important;color:#cfe2f5 !important;border:1px solid rgba(104,146,196,.34) !important;
+}
+.lpp-filter.on{background:var(--gold,#f2c95d) !important;color:#05070c !important;border-color:#05070c !important}
+.lpp-list{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 2px 6px}
+.lpp-card{position:relative;padding:0;border:2px solid transparent;border-radius:8px;background:transparent;cursor:pointer}
+.lpp-card.picked{border-color:#f2c95d}
+.lpp-card .pcard{width:100%!important;aspect-ratio:3/4.64!important}
+.lpp-tick{
+  position:absolute;top:3px;right:3px;z-index:9;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:900;
+  background:#f2c95d;color:#05070c;border:1px solid #05070c;
+}
+.lpp-sheet .season-btn{margin-top:8px;flex:none}
+
+/* ============================================================
+   征战联盟 · 补充样式（一键搭配按钮 / 队徽对阵 / 步骤行布局）
+   ============================================================ */
+.lp-step-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lp-step-row span{font-size:12px;font-weight:900;color:#f2c95d;letter-spacing:.08em}
+.season-btn.sm{flex:none;min-height:30px;padding:4px 12px;font-size:11px;border-radius:8px}
+
+.nba-logo{display:inline-block;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));vertical-align:middle}
+
+/* 对阵：队徽 + 队名 + 总比分 */
+.ps-versus{
+  display:flex;align-items:center;gap:8px;padding:6px 2px 4px;
+}
+.ps-side{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;
+}
+.ps-side b{
+  font-size:13px;font-weight:900;color:#cfe2f5;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+.ps-side.win b{color:#ffe08a}
+.ps-side.lose b{color:#7d93ad}
+.ps-side .nba-logo{width:34px;height:34px}
+.ps-side.lose .nba-logo{opacity:.55;filter:grayscale(.6)}
+.ps-score{font-size:18px;font-weight:900;color:#fff;line-height:1}
+.ps-side.win .ps-score{color:#ffe08a;text-shadow:0 0 10px rgba(242,201,93,.5)}
+.ps-side.lose .ps-score{color:#7d93ad}
+.ps-vs{flex:none;font-size:10px;font-weight:900;color:#7d93ad;letter-spacing:.1em}
+.ps-meta{font-size:9.5px;color:#7d93ad;text-align:center;margin-top:2px}

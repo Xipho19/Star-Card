@@ -1,0 +1,206 @@
+/* ============================================================
+ * 战术系统 UI（赛前向导 / 节间弹窗 / 文字直播补充样式）
+ * ============================================================ */
+.tp-overlay{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:420;
+  background:rgba(3,6,14,.82);display:flex;align-items:center;justify-content:center;
+  padding:12px;
+}
+.tp-frame{
+  width:min(430px,96vw);height:min(780px,92vh);max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg,#0c172a,#08101d 70%);
+  border:1px solid #2a3f63;border-radius:16px;
+  box-shadow:0 26px 80px rgba(0,0,0,.7);color:#eef4ff;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.tp-head{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:11px 13px 8px;border-bottom:1px solid #16263f;
+}
+.tp-head b{font-size:14px;font-weight:900;color:#f2c95d;letter-spacing:.04em}
+.tp-head span{font-size:10px;font-weight:800;color:#8fa6c2}
+.tp-x{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid #2a3f63;
+  background:#12203a;color:#9fb3cc;font-size:15px;font-weight:900;cursor:pointer;line-height:1;
+}
+.tp-steps{
+  flex:0 0 auto;display:flex;align-items:center;gap:3px;padding:8px 11px;
+  border-bottom:1px solid #14233c;
+}
+.tp-step{display:flex;align-items:center;gap:4px;opacity:.45;white-space:nowrap}
+.tp-step i{
+  width:18px;height:18px;border-radius:50%;background:#12203a;border:1px solid #2a3f63;
+  color:#9fb3cc;font-size:9.5px;font-style:normal;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.tp-step span{font-size:10px;font-weight:800;color:#9fb3cc}
+.tp-step.on{opacity:1}
+.tp-step.on i{background:#f2c95d;color:#1a1206;border-color:#f2c95d}
+.tp-step.on span{color:#fff}
+.tp-step.done{opacity:.92}
+.tp-step.done i{background:#12352a;color:#2ecf8f;border-color:#2ecf8f77}
+.tp-step.done span{color:#9fe3c8}
+.tp-steps .tp-line{flex:1;min-width:4px;height:1px;background:#1d3050;margin:0 1px}
+.tp-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 12px 14px}
+.tp-nav{
+  flex:0 0 auto;display:flex;gap:8px;padding:9px 11px 11px;border-top:1px solid #16263f;
+  background:rgba(6,10,20,.85);
+}
+.tp-btn{
+  flex:1;min-height:42px;border:0;border-radius:10px;cursor:pointer;
+  font-size:13px;font-weight:900;color:#9fb3cc;background:#12203a;
+}
+.tp-btn.gold{background:linear-gradient(180deg,#f2c95d,#e0a93e);color:#1a1206}
+.tp-btn:disabled{opacity:.4;cursor:not-allowed}
+.tp-btn.sm{min-height:32px;font-size:11px;flex:0 0 auto;padding:0 11px}
+
+.tp-title{font-size:14px;font-weight:900;color:#fff;margin:0 0 8px}
+.tp-sub{font-size:10px;font-weight:800;color:#8fa6c2;margin-left:5px}
+.tp-h3{font-size:10.5px;font-weight:900;color:#f2c95d;letter-spacing:.08em;margin:12px 0 7px}
+.tp-hint{font-size:10px;line-height:1.65;color:#7d92ab;margin-top:6px}
+
+.tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tp-pf{
+  position:relative;background:#0a1220;border:1px solid #1d3050;border-radius:9px;
+  padding:8px 6px 7px;text-align:center;
+}
+.tp-pf.weak{border-color:#e0506a}
+.tp-pf .g{font-size:20px;font-weight:900;line-height:1.05}
+.tp-pf .g.S{color:#f2c95d}.tp-pf .g.A{color:#ffe08a}.tp-pf .g.B{color:#7fd1ff}.tp-pf .g.C{color:#9fb3cc}
+.tp-pf .n{font-size:9.5px;color:#9fb3cc;font-weight:700;margin-top:2px}
+.tp-pf .v{font-size:12px;font-weight:900;color:#eef4ff;margin-top:1px}
+.tp-pf .weak-tag{
+  position:absolute;top:-6px;right:-4px;background:#e0506a;color:#fff;
+  font-size:8px;font-weight:900;border-radius:5px;padding:1px 4px;
+}
+.tp-attack{
+  margin-top:9px;background:rgba(224,80,106,.09);border:1px solid rgba(224,80,106,.35);
+  border-radius:9px;padding:7px 9px;font-size:11px;line-height:1.6;color:#ffb3c0;
+}
+.tp-attack b{color:#fff}
+.tp-lineup-mini{display:grid;gap:4px;margin-top:8px}
+.tp-lineup-mini .row{
+  display:flex;align-items:center;gap:7px;background:#0a1220;border:1px solid #1d3050;
+  border-radius:7px;padding:5px 8px;font-size:10.5px;
+}
+.tp-lineup-mini .row.weak{border-color:#e0506a}
+.tp-pos{font-size:9px;font-weight:900;color:#9fb3cc;background:#12203a;border-radius:4px;padding:1px 4px}
+.tp-lineup-mini b{font-size:11px;color:#fff}
+.tp-lineup-mini .nums{margin-left:auto;color:#8fa6c2;font-size:9.5px;white-space:nowrap}
+
+.tp-tac-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tp-tac{
+  position:relative;background:#0a1220;border:1.5px solid #1d3050;border-radius:9px;
+  padding:8px 9px;cursor:pointer;
+}
+.tp-tac.on{border-color:#f2c95d;background:rgba(242,201,93,.08)}
+.tp-tac b{display:block;font-size:12px;color:#fff;margin-bottom:2px}
+.tp-tac span{display:block;font-size:9.5px;line-height:1.45;color:#9fb3cc}
+.tp-tac .rec{
+  position:absolute;top:-6px;right:-4px;background:#f2c95d;color:#1a1206;
+  font-size:8px;font-weight:900;border-radius:5px;padding:1px 4px;
+}
+.tp-fx{
+  margin-top:8px;background:#0a1220;border:1px solid #1d3050;border-radius:9px;
+  padding:7px 9px;font-size:10px;line-height:1.65;color:#9fb3cc;
+}
+
+.tp-row{
+  display:flex;align-items:center;gap:7px;background:#0a1220;border:1px solid #1d3050;
+  border-radius:8px;padding:6px 8px;margin-bottom:5px;cursor:pointer;
+}
+.tp-row.sel{border-color:#f2c95d}
+.tp-row .st{font-size:9px;font-weight:900;color:#f2c95d}
+.tp-row .st.bench{color:#5a6f8a}
+.tp-row .who{flex:1;min-width:0;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-row .who small{color:#5a6f8a;font-weight:600}
+.tp-row .stepper{display:flex;align-items:center;gap:4px}
+.tp-row .stepper button{
+  width:23px;height:23px;border-radius:6px;border:1px solid #2a3f63;background:#0b1c32;
+  color:#eef4ff;font-size:13px;font-weight:900;cursor:pointer;line-height:1;
+}
+.tp-row .stepper input{
+  width:40px;text-align:center;background:#0a1220;border:1px solid #2a3f63;color:#eef4ff;
+  border-radius:6px;padding:3px 2px;font-size:11px;font-weight:800;
+}
+.tp-total{font-size:11px;font-weight:900;text-align:right;color:#9fb3cc;margin:5px 2px 0}
+.tp-total b{color:#f2c95d}
+.tp-total.bad b{color:#e0506a}
+.tp-presets{display:flex;gap:6px;justify-content:center;margin-top:7px}
+.tp-readonly{font-size:10px;color:#8fa6c2;line-height:1.65;margin-top:5px}
+
+.tp-match{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#0a1220;border:1px solid #1d3050;border-radius:10px;padding:10px 12px;
+}
+.tp-match>div{flex:1;text-align:center}
+.tp-match b{display:block;font-size:13px;color:#fff}
+.tp-match span{font-size:9px;color:#5a6f8a;font-weight:800}
+.tp-match .vs{flex:0 0 auto;font-size:11px;font-weight:900;color:#5a6f8a;padding:0 8px}
+.tp-conf-tac{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tp-conf-tac div{background:#0a1220;border:1px solid #1d3050;border-radius:8px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center}
+.tp-conf-tac span{font-size:10px;color:#9fb3cc}
+.tp-conf-tac b{font-size:12px;color:#f2c95d}
+.tp-conf-weak{display:flex;flex-wrap:wrap;gap:5px}
+.tp-conf-weak span{background:#12203a;border:1px solid #2a3f63;border-radius:7px;padding:4px 7px;font-size:9.5px;color:#9fb3cc}
+.tp-conf-weak b{color:#ffb3c0}
+.tp-conf-mins{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+.tp-conf-mins div{display:flex;align-items:center;gap:5px;background:#0a1220;border:1px solid #1d3050;border-radius:7px;padding:5px 7px;font-size:9.5px}
+.tp-conf-mins span{font-size:8.5px;font-weight:900;color:#5a6f8a}
+.tp-conf-mins b{flex:1;min-width:0;font-size:10px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-conf-mins em{font-style:normal;font-weight:900;color:#f2c95d}
+
+/* 节间战术弹窗 */
+.tp-modal-overlay{
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:430;
+  display:flex;align-items:center;justify-content:center;padding:12px;
+  background:rgba(3,6,14,.76);
+  pointer-events:none; /* 让顶部的“快速模拟至结束”在弹窗打开时仍可点击 */
+}
+.tp-modal{
+  width:min(420px,95vw);max-height:86vh;overflow-y:auto;
+  background:#0b1526;border:1px solid #2a3f63;border-radius:15px;padding:12px;
+  box-shadow:0 24px 70px rgba(0,0,0,.68);color:#eef4ff;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  pointer-events:auto;
+}
+.tp-modal h2{font-size:14px;font-weight:900;color:#fff;margin-bottom:5px}
+.tp-modal h2 span{font-size:10px;color:#f2c95d;margin-left:5px;font-weight:800}
+.tp-modal h3{font-size:10.5px;font-weight:900;color:#f2c95d;margin:9px 0 6px;letter-spacing:.06em}
+.tp-modal-score{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  background:#0a1220;border:1px solid #1d3050;border-radius:9px;padding:7px;
+  font-size:10.5px;font-weight:900;color:#9fb3cc;margin-bottom:5px;
+}
+.tp-modal-score b{font-size:19px;color:#fff}
+.tp-modal-line{font-size:10px;color:#9fb3cc;line-height:1.65;margin-bottom:5px}
+.tp-modal-line b{color:#f2c95d}
+.tp-modal .tp-fx{margin-top:4px}
+.tp-modal-btns{display:flex;gap:7px;margin-top:9px}
+.tp-modal-btns .tp-btn{flex:1;min-height:39px;font-size:12px}
+
+/* 直播补充 */
+.lf-row .tp-tag{
+  display:inline-block;font-style:normal;font-size:8px;font-weight:900;
+  color:#fff;background:#2f6fed;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;
+}
+.lf-row.opp .tp-tag{background:#e0506a;color:#fff}
+#battleOverlay .live-feed #lfFastEnd{
+  padding:2px 7px;font-size:9px;line-height:1.4;white-space:nowrap;
+  background:#f2c95d !important;color:#1a1206 !important;border-color:#e0a93e !important;
+}
+.lf-qsep{
+  display:flex;align-items:center;gap:8px;margin:8px 0 3px;
+  color:#9fb3cc;font-size:9.5px;font-weight:900;
+}
+.lf-qsep:before,.lf-qsep:after{content:"";flex:1;height:1px;background:#1d3050}
+.lf-qsum{
+  margin:4px 0 2px;padding:5px 8px;border-radius:7px;
+  background:rgba(242,201,93,.07);border:1px solid rgba(242,201,93,.22);
+  color:#f2c95d;font-size:9.5px;font-weight:700;line-height:1.55;
+}
+@media (max-width:380px){
+  .tp-grid{grid-template-columns:repeat(3,1fr)}
+  .tp-frame{height:94vh}
+}

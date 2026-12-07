@@ -1,0 +1,42 @@
+球星屋（Lamps 小游戏）
+========================================
+
+打开方式
+----------------
+双击「启动游戏.bat」，或直接双击 index.html，用 Chrome / Edge 打开即可。
+本地双击时可离线玩，云端能力（存档、排行榜、广告）只在 Lamps 宿主内生效。
+
+目录说明
+----------------
+index.html        游戏入口（Lamps 要求入口即游戏根目录 index.html）
+theme-a.css       方案 A 主题层（白底 + 蓝/红/黄，粗黑边与硬阴影）
+bag-drag.js       背包按钮拖动与左右边缘吸附收起
+assets/           球员卡面图片与卡背
+lamps/            Lamps 能力桥接脚本（进度、排行榜、激励视频）与适配层
+.lamps/           开放平台上传用的配置目录（auth-key 请勿外传）
+.claude/skills/   Lamps 开发技能包
+
+已接入的 Lamps 能力
+----------------
+1. 云存档：游戏进度保存 / 读取走 Lamps 游戏进度（window.LampsPlatform.saveGameProgress / getGameProgress）。
+2. 激励视频：所有「看广告」入口走 Lamps 激励视频（window.LampsGame.showRewardedVideo），返回 ok 才发奖。
+3. 排行榜：战斗力排行榜走 Lamps 榜单（提交战力、读取前 50 名与我的排名）。
+
+已移除的虎扑依赖
+----------------
+- 不再加载虎扑 ColorboxAI SDK、WebGuard、Hupu JS Bridge、Colyseus、支付 SDK。
+- 删除了上门PK、通知/邮件、会员支付、聊天室（发帖）入口与相关调用。
+- 游戏内不再出现「虎扑」「JRS」字样，卡背改为本作品牌。
+- 关卡挑战、招募、合成、布阵等单机玩法不受影响。
+
+说明
+----------------
+1. 本地浏览器打开时：云存档和排行榜不可用，点广告会提示“预览模式 · 已跳过广告”。
+2. 在 Lamps 宿主内运行时：广告、排行榜、云存档自动切换到平台能力。
+3. 本地进度仍保存在浏览器 localStorage。
+
+来源
+----------------
+原游戏：https://activity-static.hupu.com/shaper/published/app_6dff36fb67/index.html
+抓取日期：2026-10-29
+改造日期：2026-10-29
